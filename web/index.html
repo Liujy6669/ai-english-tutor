@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陆老师 · AI 英语私教</title>
+<style>
+:root{
+  --paper:#f7f4ed; --card:#fffdf8; --ink:#1c2b26; --muted:#7b8580;
+  --green:#1f5c4a; --green-2:#2c7a63; --green-soft:#e8f0ec;
+  --orange:#c05621; --orange-soft:#fbeee2;
+  --line:#e5dfd3; --shadow:0 10px 30px rgba(40,50,45,.07);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit}
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* ---------------- 侧栏 ---------------- */
+.sidebar{
+  width:278px;flex:0 0 278px;background:linear-gradient(180deg,#fffdf8,#fbf8f1);
+  border-right:1px solid var(--line);display:flex;flex-direction:column;
+  padding:18px 15px 10px;gap:12px;overflow-y:auto;
+}
+.brand{display:flex;align-items:center;gap:11px;padding:0 4px}
+.logo{
+  width:42px;height:42px;border-radius:13px;background:var(--green);color:#fff;
+  display:grid;place-items:center;font-family:Georgia,"Songti SC",serif;font-size:22px;
+  box-shadow:0 6px 16px rgba(31,92,74,.28);flex:0 0 auto;
+}
+.brand b{display:block;font-size:16px;letter-spacing:.5px}
+.brand span{font-size:11px;color:var(--muted);letter-spacing:.3px}
+.countdown{
+  background:var(--green);color:#fff;border-radius:16px;padding:14px 16px;
+  position:relative;overflow:hidden;flex:0 0 auto;
+}
+.countdown::after{
+  content:"";position:absolute;right:-30px;top:-40px;width:120px;height:120px;
+  border:1px solid rgba(255,255,255,.18);border-radius:50%;
+}
+.countdown .num{font-family:Georgia,serif;font-size:30px;line-height:1.1;letter-spacing:1px}
+.countdown .lab{font-size:11px;opacity:.8;letter-spacing:1px}
+.countdown .sub{font-size:11px;opacity:.7;margin-top:6px}
+.section-title{
+  font-size:11px;color:var(--muted);letter-spacing:2px;padding:0 6px;margin-bottom:6px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.board{
+  display:flex;align-items:center;gap:7px;border:1px solid transparent;background:transparent;
+  color:var(--ink);padding:6px 7px;border-radius:10px;cursor:pointer;text-align:left;
+  font-size:12.5px;transition:.15s;min-width:0;
+}
+.board:hover{background:#f1ece1}
+.board.active{background:var(--bcs,#e8f0ec);border-color:var(--bc,#1f5c4a)}
+.board .bico{
+  width:24px;height:24px;border-radius:8px;background:var(--bcs,#efe9dc);color:var(--bc,#1f5c4a);
+  display:grid;place-items:center;font-size:11px;font-weight:700;flex:0 0 auto;
+}
+.board.active .bico{background:var(--bc,#1f5c4a);color:#fff}
+.board .bname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board .bcount{
+  margin-left:auto;font-size:9px;line-height:15px;color:var(--muted);background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:0 5px;flex:0 0 auto;
+}
+.board.active .bcount{color:var(--bc,#1f5c4a);border-color:var(--bc,#1f5c4a)}
+.modes{display:flex;flex-direction:column;gap:3px}
+.mode{
+  display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--ink);
+  padding:8px 11px;border-radius:11px;cursor:pointer;text-align:left;font-size:13.5px;
+  transition:.15s;
+}
+.mode:hover{background:#f1ece1}
+.mode.active{background:var(--green-soft);color:var(--green);font-weight:700}
+.mode .ico{width:24px;height:24px;border-radius:8px;background:#efe9dc;display:grid;place-items:center;font-size:12px;flex:0 0 auto}
+.mode.active .ico{background:var(--green);color:#fff}
+.mode small{display:block;font-size:10.5px;color:var(--muted);font-weight:400;letter-spacing:.2px;line-height:1.35}
+.mode.active small{color:var(--green-2)}
+.cats{display:flex;flex-wrap:wrap;gap:6px;padding:0 4px}
+.cat{
+  font-size:11.5px;border:1px solid var(--line);background:#fff;color:#5d6863;
+  padding:3px 9px;border-radius:999px;
+}
+.cat b{color:var(--green);font-weight:600}
+.side-foot{
+  margin-top:auto;font-size:10.5px;color:#9aa39e;line-height:1.7;padding:10px 6px 0;
+  border-top:1px dashed var(--line);
+}
+.side-foot b{color:var(--green)}
+
+/* ---------------- 主区 ---------------- */
+main{flex:1;display:flex;flex-direction:column;min-width:0;background:
+  radial-gradient(900px 420px at 55% -10%, #fffdf7 0%, transparent 60%), var(--paper);}
+.topbar{
+  height:64px;flex:0 0 64px;display:flex;align-items:center;gap:12px;
+  padding:0 24px;border-bottom:1px solid var(--line);background:rgba(247,244,237,.86);
+  backdrop-filter:blur(8px);
+}
+.topbar h1{font-size:16px;margin:0;letter-spacing:.4px;display:flex;align-items:center;gap:9px;min-width:0}
+.topbar h1 #board-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar h1 .tag{font-size:10.5px;font-weight:400;color:var(--green);background:var(--green-soft);padding:2px 8px;border-radius:6px;letter-spacing:.3px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.board-ico{
+  width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+  font-size:12px;font-weight:700;flex:0 0 auto;background:var(--green-soft);color:var(--green);
+}
+.topbar .spacer{flex:1}
+.status{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:#c9c2b4}
+.dot.on{background:#2f9e6f;box-shadow:0 0 0 4px rgba(47,158,111,.13)}
+.dot.off{background:#c05621}
+.ghost{
+  border:1px solid var(--line);background:#fff;color:#4b5651;border-radius:10px;
+  padding:7px 12px;font-size:12.5px;cursor:pointer;transition:.15s;white-space:nowrap;
+}
+.ghost:hover{border-color:#cfc7b8;background:#fbf8f1}
+.ghost.warm{border-color:#e4c7b5;color:var(--orange);background:#fffaf6}
+.ghost.warm:hover{background:var(--orange-soft)}
+.chat{flex:1;overflow-y:auto;padding:26px min(6vw,64px) 10px;scroll-behavior:smooth}
+.chat-inner{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+
+/* 空状态 */
+.hero{padding:24px 0 6px}
+.hero .eyebrow{font-size:11px;letter-spacing:3px;color:var(--green-2);margin-bottom:10px}
+.hero h2{
+  font-family:Georgia,"Songti SC","SimSun",serif;font-size:34px;line-height:1.3;
+  margin:0 0 10px;font-weight:600;letter-spacing:.5px;
+}
+.hero h2 em{font-style:normal;color:var(--orange)}
+.hero p{color:#6d7772;margin:0 0 22px;font-size:14px;max-width:600px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.qcard{
+  text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;
+  padding:14px 16px;cursor:pointer;transition:.18s;position:relative;
+}
+.qcard:hover{border-color:#cfc7b8;transform:translateY(-2px);box-shadow:var(--shadow)}
+.qcard b{display:block;font-size:13.5px;margin-bottom:2px}
+.qcard span{font-size:11.5px;color:var(--muted)}
+.qcard i{position:absolute;right:14px;top:14px;font-style:normal;color:#c9c2b4;font-size:14px}
+
+/* 消息 */
+.msg{display:flex;gap:12px;align-items:flex-start}
+.msg.user{flex-direction:row-reverse}
+.avatar{
+  width:34px;height:34px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+  font-size:14px;font-family:Georgia,serif;
+}
+.msg.ai .avatar{background:var(--green);color:#fff}
+.msg.user .avatar{background:#e7ded0;color:#6b5b45}
+.bubble{
+  max-width:min(720px,86%);background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:14px 18px;box-shadow:0 3px 14px rgba(40,50,45,.035);
+  overflow-wrap:anywhere;
+}
+.msg.user .bubble{background:var(--green);border-color:var(--green);color:#f4faf7;border-top-right-radius:5px}
+.msg.ai .bubble{border-top-left-radius:5px}
+.bubble p{margin:0 0 9px}
+.bubble p:last-child{margin-bottom:0}
+.bubble h3,.bubble h4{margin:14px 0 6px;font-size:14.5px;color:var(--green)}
+.bubble h3:first-child,.bubble h4:first-child{margin-top:0}
+.bubble ul,.bubble ol{margin:4px 0 10px;padding-left:22px}
+.bubble li{margin:2px 0}
+.bubble strong{color:#123c30;font-weight:700}
+.msg.user .bubble strong{color:#fff}
+.bubble em{color:var(--orange);font-style:normal}
+.bubble code{background:#f0ece2;padding:1px 5px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+.bubble pre{background:#1e2a26;color:#e9f1ec;padding:12px 14px;border-radius:10px;overflow-x:auto;font-size:12.5px}
+.bubble blockquote{border-left:3px solid var(--green-2);margin:6px 0;padding:2px 0 2px 12px;color:#5c6862}
+.bubble table{border-collapse:collapse;width:100%;margin:8px 0;font-size:12.8px}
+.bubble th,.bubble td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+.bubble th{background:#f4f0e6}
+.msg.user .bubble table th,.msg.user .bubble table td{border-color:rgba(255,255,255,.25)}
+.msg.user .bubble table th{background:rgba(255,255,255,.1)}
+.cursor{display:inline-block;width:7px;height:16px;background:var(--green-2);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.msg-meta{display:flex;gap:10px;align-items:center;margin-top:9px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.src-btn{
+  border:1px solid var(--line);background:#fbf8f1;color:#6c766f;border-radius:999px;
+  font-size:11px;padding:2px 9px;cursor:pointer;
+}
+.src-btn:hover{border-color:var(--green-2);color:var(--green)}
+
+/* 出题卡片 */
+.quizset{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.qblock{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fffdf8}
+.q-head{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.q-head .type{background:var(--orange-soft);color:var(--orange);padding:1px 8px;border-radius:5px;font-size:10.5px}
+.q-stem{font-size:14px;line-height:1.85;white-space:pre-wrap}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+.opt{
+  text-align:left;border:1px solid var(--line);background:#fcfaf4;border-radius:9px;
+  padding:7px 11px;font-size:13px;cursor:pointer;transition:.14s;
+}
+.opt:hover{border-color:#cfc7b8}
+.opt.right{border-color:#2f9e6f;background:#eaf6ef;color:#1c6b4a}
+.opt.wrong{border-color:#c05621;background:#fbeee2;color:#8a3c13}
+.explain{display:none;margin-top:9px;background:#f6f2e8;border-radius:9px;padding:9px 12px;font-size:12.5px;color:#4f5b55}
+.explain.show{display:block}
+.explain b{color:var(--green)}
+.quiz-result{
+  background:var(--green-soft);border:1px solid #cfe0d6;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:var(--green);display:flex;justify-content:space-between;align-items:center;
+}
+
+/* 抽词小程序 */
+.wordlab{max-width:820px;margin:0 auto;padding:8px 0 30px}
+.wl-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:18px}
+.wl-head .eyebrow{font-size:11px;letter-spacing:3px;color:var(--green-2);margin-bottom:8px}
+.wl-head h2{font-family:Georgia,"Songti SC",serif;font-size:32px;line-height:1.3;margin:0 0 8px;font-weight:600}
+.wl-head p{color:#6d7772;margin:0;font-size:13px;max-width:520px}
+.wl-stats{display:flex;gap:8px;flex:0 0 auto}
+.wl-stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 11px;text-align:center;min-width:64px}
+.wl-stat b{display:block;font-family:Consolas,monospace;font-size:18px;color:var(--green);line-height:1.3}
+.wl-stat span{font-size:10px;color:var(--muted)}
+.wl-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 28px;box-shadow:var(--shadow);min-height:360px}
+.wl-empty{text-align:center;padding:30px 10px 24px}
+.wl-big{width:74px;height:74px;border-radius:22px;background:var(--green-soft);color:var(--green);font-family:Georgia,serif;font-size:36px;display:grid;place-items:center;margin:0 auto 14px}
+.wl-empty h3{margin:0 0 4px;font-size:20px}
+.wl-empty p{color:var(--muted);font-size:13px;margin:0 0 18px}
+.wl-primary{border:0;background:var(--green);color:#fff;border-radius:12px;padding:11px 20px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 8px 20px rgba(31,92,74,.2);transition:.15s}
+.wl-primary:hover{background:var(--green-2)}
+.wl-topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.wl-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wl-dir{display:flex;background:#f4f0e6;border-radius:10px;padding:3px}
+.wl-tab{border:0;background:transparent;padding:5px 12px;border-radius:8px;font-size:12px;cursor:pointer;color:var(--muted);transition:.14s}
+.wl-tab.active{background:#fff;color:var(--green);font-weight:700;box-shadow:0 1px 4px rgba(40,50,45,.08)}
+.wl-ghost{border:1px solid var(--line);background:#fbf8f1;color:#5d6863;border-radius:9px;padding:5px 11px;font-size:12px;cursor:pointer}
+.wl-ghost:hover{border-color:var(--green-2);color:var(--green)}
+.wl-word{font-family:Georgia,"Songti SC",serif;font-size:54px;line-height:1.2;color:var(--ink);letter-spacing:.4px;word-break:break-word}
+.wl-word.phrase{font-size:34px;line-height:1.35}
+.wl-word.zh{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:29px;line-height:1.5;letter-spacing:0}
+.wl-pos{font-size:12px;color:var(--orange);margin-top:2px;font-family:Consolas,monospace}
+.wl-ask{font-size:13px;color:#6d7772;margin-top:12px}
+.wl-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.wl-option{text-align:left;border:1px solid var(--line);background:#fcfaf4;border-radius:12px;padding:11px 13px;font-size:13px;cursor:pointer;transition:.14s;min-height:48px;line-height:1.5}
+.wl-option:hover{border-color:#cfc7b8;background:#fffdf8}
+.wl-option.right{border-color:#2f9e6f;background:#eaf6ef;color:#1c6b4a}
+.wl-option.wrong{border-color:#c05621;background:#fbeee2;color:#8a3c13}
+.wl-option:disabled{cursor:default}
+.wl-input{width:100%;border:1px solid #ddd5c6;border-radius:12px;padding:11px 14px;font:inherit;background:#fffdf8;outline:0;margin-top:16px;color:var(--ink)}
+.wl-input:focus{border-color:var(--green-2);box-shadow:0 0 0 3px rgba(44,122,99,.08)}
+.wl-input:disabled{background:#f4f0e6;color:#7b8580}
+.wl-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.wl-btn{border:1px solid var(--line);background:#fff;color:#4b5651;border-radius:10px;padding:8px 14px;font-size:12.5px;cursor:pointer}
+.wl-btn:hover{border-color:var(--green-2);color:var(--green)}
+.wl-btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.wl-btn.primary:hover{background:var(--green-2)}
+.wl-feedback{margin-top:16px;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.75}
+.wl-feedback.ok{background:#eaf6ef;color:#1c6b4a;border:1px solid #cfe0d6}
+.wl-feedback.bad{background:#fbeee2;color:#8a3c13;border:1px solid #ead2be}
+.wl-feedback b{font-weight:700}
+.wl-source{font-size:10.5px;color:var(--muted);margin-top:5px;opacity:.85}
+.wl-tip{font-size:11px;color:#9aa39e;margin-top:12px;text-align:center}
+
+/* 默写 */
+.dict{max-width:820px;margin:0 auto;padding:8px 0 30px}
+.dict-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:18px}
+.dict-head .eyebrow{font-size:11px;letter-spacing:3px;color:#2f5d7a;margin-bottom:8px}
+.dict-head h2{font-family:Georgia,"Songti SC",serif;font-size:32px;line-height:1.3;margin:0 0 8px;font-weight:600}
+.dict-head p{color:#6d7772;margin:0;font-size:13px;max-width:520px}
+.dict-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 28px;box-shadow:var(--shadow);min-height:360px}
+.dict-empty{text-align:center;padding:30px 10px 24px}
+.dict-big{width:74px;height:74px;border-radius:22px;background:#e6f0f6;color:#2f5d7a;font-family:Georgia,serif;font-size:36px;display:grid;place-items:center;margin:0 auto 14px}
+.dict-empty h3{margin:0 0 4px;font-size:20px}
+.dict-empty p{color:var(--muted);font-size:13px;margin:0 0 18px}
+.dict-topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.dict-label{font-size:11px;letter-spacing:2px;color:#2f5d7a;text-transform:uppercase}
+.dict-zh{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:30px;line-height:1.45;color:var(--ink);font-weight:600}
+.dict-pos{font-size:12px;color:var(--orange);margin-top:4px;font-family:Consolas,monospace}
+.dict-sentence{font-family:Georgia,"Songti SC",serif;font-size:22px;line-height:1.9;color:#38433e;margin-top:22px;padding:16px 18px;background:#f8f5ec;border-left:3px solid #9bb8c8;border-radius:0 12px 12px 0}
+.dict-blank{display:inline-block;min-width:76px;border-bottom:2px solid #2f5d7a;color:#2f5d7a;text-align:center;font-family:Consolas,monospace;letter-spacing:1px}
+.dict-answer{color:var(--green);font-weight:700;border-bottom:2px solid var(--green)}
+.dict-input{width:100%;border:1px solid #cfdde5;border-radius:12px;padding:11px 14px;font:inherit;background:#fbfdff;outline:0;margin-top:16px;color:var(--ink)}
+.dict-input:focus{border-color:#2f5d7a;box-shadow:0 0 0 3px rgba(47,93,122,.09)}
+.dict-input:disabled{background:#f1f4f5;color:#7b8580}
+.dict-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.dict-hint{font-size:12px;color:#2f5d7a;background:#eaf2f7;border-radius:9px;padding:8px 11px;margin-top:10px}
+.dict-source{font-size:10.5px;color:var(--muted);margin-top:5px;opacity:.85}
+.dict-trans{font-size:12.5px;color:#6d7772;margin-top:5px}
+
+/* 熟词僻义 */
+.rare .dict-head .eyebrow{color:#6b4c8a}
+.rare .dict-big{background:#f0eaf6;color:#6b4c8a}
+.rare .dict-blank{border-bottom-color:#6b4c8a;color:#6b4c8a}
+.rare .dict-input:focus{border-color:#6b4c8a;box-shadow:0 0 0 3px rgba(107,76,138,.09)}
+.rare-tabs{display:flex;gap:6px;margin-bottom:14px}
+.rare-tabs .wl-tab{border:1px solid transparent}
+.rare-tabs .wl-tab.active{background:#6b4c8a;color:#fff;box-shadow:none}
+.rare-word{font-family:Georgia,"Songti SC",serif;font-size:50px;line-height:1.25;color:var(--ink);word-break:break-word}
+.rare-common{font-size:12.5px;color:#7b8580;margin-top:6px}
+.rare-ask{font-size:13px;color:#6d7772;margin-top:16px}
+
+/* 翻译训练 */
+.trans{max-width:860px;margin:0 auto;padding:8px 0 30px}
+.trans .dict-head .eyebrow{color:#2f6b5a}
+.trans .dict-big{background:#e6f2ee;color:#2f6b5a}
+.trans-topic{display:inline-flex;gap:6px;align-items:center;font-size:11px;color:#2f6b5a;background:#e9f4f0;border-radius:999px;padding:3px 9px;margin-bottom:10px}
+.trans-zh{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:25px;line-height:1.65;color:var(--ink);font-weight:600}
+.trans-points{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.trans-point{font-size:11.5px;color:#5a6d66;background:#f4f7f5;border:1px solid #e3ebe7;border-radius:7px;padding:3px 8px}
+.trans-textarea{width:100%;min-height:130px;border:1px solid #cfdde5;border-radius:14px;padding:13px 15px;font:15px/1.7 Georgia,"Songti SC",serif;background:#fbfdff;outline:0;margin-top:16px;color:var(--ink);resize:vertical}
+.trans-textarea:focus{border-color:#2f6b5a;box-shadow:0 0 0 3px rgba(47,107,90,.09)}
+.trans-textarea:disabled{background:#f1f4f5;color:#7b8580}
+.trans-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.trans-muted{font-size:11.5px;color:#9aa39e}
+.trans-feedback{margin-top:18px;border:1px solid #cfe0d6;background:#f4faf7;border-radius:14px;padding:15px 16px;font-size:13px;line-height:1.8;color:#28483b}
+.trans-score{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.trans-score b{font-family:Georgia,serif;font-size:32px;line-height:1;color:#1f6b4a}
+.trans-score span{font-size:12px;color:#6d7772}
+.trans-block{margin-top:11px;padding-top:11px;border-top:1px solid #dcebe3}
+.trans-label{font-size:10.5px;letter-spacing:1.5px;color:#7b8580;text-transform:uppercase;margin-bottom:4px}
+.trans-correct{font-family:Georgia,"Songti SC",serif;font-size:16px;line-height:1.7;color:#1f5c4a;background:#eaf6ef;border-radius:8px;padding:8px 10px}
+.trans-ref{font-family:Georgia,"Songti SC",serif;font-size:14.5px;line-height:1.7;color:#4d5d56}
+.trans-list{margin:0;padding-left:18px}
+.trans-list li{margin:3px 0}
+.trans-comment{color:#4d5d56}
+.trans-loading{color:#2f6b5a;font-size:13px;margin-top:12px}
+
+/* 输入区 */
+.composer-wrap{padding:10px min(6vw,64px) 22px;background:linear-gradient(0deg,var(--paper) 65%,transparent)}
+.composer{max-width:820px;margin:0 auto}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px}
+.chip{
+  border:1px solid var(--line);background:#fffdf8;border-radius:999px;padding:4px 11px;
+  font-size:11.5px;color:#5d6863;cursor:pointer;transition:.14s;
+}
+.chip:hover{border-color:var(--green-2);color:var(--green);background:var(--green-soft)}
+.inputbox{
+  background:var(--card);border:1px solid #ddd5c6;border-radius:18px;padding:9px 10px 9px 16px;
+  box-shadow:0 10px 30px rgba(40,50,45,.08);display:flex;gap:8px;align-items:flex-end;
+  transition:.18s;
+}
+.inputbox:focus-within{border-color:var(--green-2);box-shadow:0 10px 34px rgba(31,92,74,.12)}
+textarea{
+  flex:1;border:0;outline:0;resize:none;background:transparent;font:inherit;color:var(--ink);
+  padding:7px 0;max-height:170px;min-height:26px;line-height:1.6;
+}
+.icon-btn{
+  width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fbf8f1;
+  cursor:pointer;display:grid;place-items:center;font-size:16px;flex:0 0 auto;transition:.15s;
+}
+.icon-btn:hover{background:#f1ece1}
+.send{
+  height:38px;padding:0 18px;border-radius:12px;border:0;background:var(--green);color:#fff;
+  font-size:13.5px;font-weight:600;cursor:pointer;letter-spacing:.5px;transition:.15s;
+}
+.send:hover{background:var(--green-2)}
+.send.stop{background:var(--orange)}
+.send.stop:hover{background:#a8471a}
+.send:disabled{background:#b9c6c0;cursor:default}
+.hint{font-size:10.5px;color:#a2aaa5;text-align:center;margin-top:7px}
+
+/* 右侧资料抽屉 */
+.drawer{
+  width:0;flex:0 0 0;overflow:hidden;border-left:1px solid var(--line);background:#fffdf9;
+  transition:width .25s ease, flex-basis .25s ease;
+}
+.drawer.open{width:320px;flex:0 0 320px}
+.drawer-inner{padding:20px 18px;height:100%;overflow-y:auto;width:320px}
+.drawer h3{margin:0 0 4px;font-size:14px}
+.drawer .sub{font-size:11px;color:var(--muted);margin-bottom:14px}
+.srcitem{border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:9px;background:#fff}
+.srcitem .f{font-size:11.5px;color:var(--green);font-weight:600;line-height:1.5}
+.srcitem .p{font-size:10.5px;color:var(--muted);margin:2px 0 6px}
+.srcitem .t{font-size:11px;color:#6b756f;line-height:1.6;max-height:96px;overflow:hidden}
+
+/* 报告弹窗 */
+.mask{position:fixed;inset:0;background:rgba(24,34,30,.35);display:none;place-items:center;z-index:50;backdrop-filter:blur(3px)}
+.mask.show{display:grid}
+.modal{
+  width:min(560px,92vw);background:var(--card);border-radius:20px;padding:24px 26px;
+  box-shadow:0 30px 80px rgba(20,30,26,.25);max-height:86vh;overflow-y:auto;
+}
+.modal h2{margin:0 0 4px;font-size:19px;font-family:Georgia,"Songti SC",serif}
+.modal .sub{color:var(--muted);font-size:12px;margin-bottom:18px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stat{background:#f6f2e8;border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:22px;font-family:Georgia,serif;color:var(--green)}
+.stat span{font-size:11px;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:90px;margin:8px 0 18px}
+.bar{flex:1;background:#dfe8e2;border-radius:4px 4px 2px 2px;min-height:3px;position:relative}
+.bar.on{background:var(--green-2)}
+.bar:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#1c2b26;color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;white-space:nowrap}
+.wrong-list{font-size:12px;color:#5d6863}
+.wrong-list div{padding:7px 0;border-bottom:1px dashed var(--line)}
+.close{float:right;border:0;background:#f1ece1;width:30px;height:30px;border-radius:9px;cursor:pointer}
+.empty{color:var(--muted);font-size:12px;text-align:center;padding:20px 0}
+
+/* 轻提示 */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);
+  background:#1c2b26;color:#fff;padding:9px 16px;border-radius:10px;font-size:12.5px;
+  opacity:0;pointer-events:none;transition:.22s;z-index:70;box-shadow:0 12px 30px rgba(20,30,26,.25);
+  max-width:80vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:980px){
+  .sidebar{position:fixed;left:-290px;top:0;bottom:0;z-index:40;transition:left .25s;box-shadow:var(--shadow)}
+  .sidebar.show{left:0}
+  .drawer{position:fixed;right:0;top:0;bottom:0;z-index:45;box-shadow:var(--shadow)}
+  .drawer.open{width:300px;flex-basis:300px}
+  .topbar{padding:0 14px;gap:8px}
+  .topbar h1 .tag{display:none}
+  .chat{padding:18px 16px}
+  .composer-wrap{padding:8px 14px 16px}
+  .hero h2{font-size:26px}
+  .quick{grid-template-columns:1fr}
+  .status{display:none}
+  #btn-report{padding:7px 9px}
+  .wl-head{flex-direction:column}
+  .wl-stats{width:100%}
+  .wl-stat{flex:1}
+  .wl-topline{flex-wrap:wrap;align-items:flex-start}
+  .wl-ghost{margin-left:auto}
+  .wl-options{grid-template-columns:1fr}
+  .wl-word{font-size:42px}
+  .wl-card{padding:20px 18px}
+  .dict-head{flex-direction:column}
+  .dict-card{padding:20px 18px}
+  .dict-sentence{font-size:19px;padding:14px}
+  .dict-zh{font-size:25px}
+  .rare-word{font-size:38px}
+  .trans-zh{font-size:21px}
+  .trans-textarea{min-height:110px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">陆</div>
+      <div><b>英语私教</b><span>本地/API · 资料不出电脑</span></div>
+    </div>
+
+    <div class="countdown">
+      <div class="lab">2027 上海春考</div>
+      <div class="num"><span id="days">--</span><span style="font-size:13px;margin-left:4px">天</span></div>
+      <div class="sub" id="exam-date">—</div>
+    </div>
+
+    <div>
+      <div class="section-title">聊天分区 <span style="letter-spacing:0">11 个</span></div>
+      <nav class="boards" id="boards"></nav>
+    </div>
+
+    <div>
+      <div class="section-title">本板块模式 <span style="letter-spacing:0" id="mode-count">—</span></div>
+      <nav class="modes" id="modes"></nav>
+    </div>
+
+    <div>
+      <div class="section-title">我的资料 <b id="kb-count" style="font-weight:400;color:var(--green)">—</b></div>
+      <div class="cats" id="cats"></div>
+    </div>
+
+    <div class="side-foot">
+      <b>陆老师</b>只读你「英语知识梳理」文件夹里的资料。<br>
+      每个分区独立保存；模型 API 用本地已启动的服务或外部接口，软件不自动拉起模型。
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <button class="ghost" id="menu-btn" style="display:none">☰</button>
+      <h1 id="mode-title"><span class="board-ico" id="board-ico">法</span><span id="board-name">语法</span><span class="tag" id="mode-tag">精讲 · 知识点 + 高考考法</span></h1>
+      <div class="spacer"></div>
+      <div class="status"><span class="dot" id="dot"></span><span id="status-text">检测模型…</span></div>
+      <button class="ghost warm" id="btn-new">＋ 新对话</button>
+      <button class="ghost" id="btn-report">学习报告</button>
+    </header>
+
+    <div class="chat" id="chat">
+      <div class="chat-inner" id="chat-inner"></div>
+    </div>
+
+    <div class="composer-wrap">
+      <div class="composer">
+        <div class="chips" id="chips"></div>
+        <div class="inputbox">
+          <textarea id="input" rows="1" placeholder="问知识点、贴作文、贴翻译，或说“出5道语法填空”…"></textarea>
+          <button class="icon-btn" id="btn-img" title="拍照 / 上传作文照片">📷</button>
+          <button class="send" id="btn-send">发送</button>
+        </div>
+        <div class="hint">Enter 发送 · Shift+Enter 换行 · 图片仅在本机处理</div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="drawer" id="drawer">
+    <div class="drawer-inner">
+      <button class="close" id="drawer-close" style="float:right">✕</button>
+      <h3>这一轮的依据</h3>
+      <div class="sub">来自你自己的资料库，点击可在原文件里核对</div>
+      <div id="drawer-body"></div>
+    </div>
+  </aside>
+</div>
+
+<div class="mask" id="mask">
+  <div class="modal">
+    <button class="close" id="modal-close">✕</button>
+    <h2>学习报告</h2>
+    <div class="sub">所有数据只存在本机 data/progress.json</div>
+    <div class="stat-row">
+      <div class="stat"><b id="st-streak">0</b><span>连续学习天数</span></div>
+      <div class="stat"><b id="st-quiz">0</b><span>今日做题</span></div>
+      <div class="stat"><b id="st-acc">—</b><span>今日正确率</span></div>
+    </div>
+    <div class="section-title" style="padding:0">最近 30 天</div>
+    <div class="bars" id="bars"></div>
+    <div class="section-title" style="padding:0">最近错题</div>
+    <div class="wrong-list" id="wrong-list"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="file" accept="image/*" style="display:none">
+
+<script>
+/* ================= 基础 ================= */
+const $ = s => document.querySelector(s);
+const chatEl = $('#chat'), inner = $('#chat-inner');
+
+/* ================= 教学配置 ================= */
+const MODES = {
+  teach:   {name:'精讲', icon:'讲', tag:'知识点 + 高考考法', chips:['虚拟语气在上海卷怎么考','非谓语三大易错','十一选十怎么提分','阅读 C 篇怎么定位'], greet:'想听哪一块？说个知识点，我先给你一句话结论，再拆高考考法。'},
+  deep:    {name:'深挖', icon:'深', tag:'原理 · 反例 · 变式 · 拓展', chips:['虚拟语气为什么这么难','非谓语和从句怎么划界','十一选十命题人怎么设陷阱','用一个考点串三个题型'], greet:'给我一个点，我往下钻七层：本质、为什么、结构、反例、边界、变式、跨点。'},
+  socratic:{name:'追问', icon:'问', tag:'不直接给答案', chips:['我语法填空总错，从哪查起','这篇阅读我看不懂长难句','帮我找出我的翻译毛病'], greet:'把你最近卡住的一道题或一句话发我。我不直接讲答案，先问你三个问题。'},
+  quiz:    {name:'出题', icon:'题', tag:'按上海题型现场命题', chips:['出5道语法填空','出1篇十一选十','出4句翻译','出一篇完形'], greet:'要什么题型、几道、什么难度？直接说。默认 5 道语法填空。'},
+  essay:   {name:'作文批改', icon:'文', tag:'25 分制逐段打分', chips:['我贴一篇作文，按25分制批改','作文怎么从18分到22分','帮我改开头段'], greet:'把作文全文贴进来（或点 📷 拍试卷）。我按内容10 + 语言10 + 结构5打分，逐段挑错。'},
+  translate:{name:'翻译', icon:'译', tag:'句型 + 词块 + 四字格', chips:['这句怎么译：…','四字格翻译怎么拿满','翻译总丢分的3个原因'], greet:'发中文原句，先自己译一版；我按得分点给你拆。想直接看答案就说“给答案”。'},
+  vocab:   {name:'词汇', icon:'词', tag:'词根 / 辨析 / 搭配', chips:['辨析 affect / effect','背 2100 词组有什么方法','这个词高考考哪个义项'], greet:'发单词，我给你一张高考向的词汇卡：词根、搭配、辨析、例句。'},
+  summary: {name:'概要写作', icon:'概', tag:'抓要点 + 60 词成文', chips:['概要怎么找主旨句','帮我改这篇概要','记叙文概要怎么写'], greet:'把原文或你的概要发我。先练“找要点”，再压到 60 词。'},
+  listen:  {name:'听说', icon:'听', tag:'人机对话模拟', chips:['模拟一段餐厅对话','机场场景高频词块','我复述得怎么样'], greet:'想练哪个场景？机场、餐厅、图书馆、看病、面试、校园。我演对话，你复述。'},
+  wordquiz:{name:'抽词', icon:'抽', tag:'随机抽词 · 即时判分', chips:[], greet:'点“抽一个词”开始，答完可以看答案。'},
+  dictation:{name:'默写', icon:'写', tag:'看中文 · 填例句', chips:[], greet:'看中文义项和带空的例句，把缺失的词填进去。'},
+  rare:{name:'僻义', icon:'僻', tag:'熟词僻义 · 抽查 · 默写', chips:[], greet:'一个熟词，考它的僻义。'},
+  translab:{name:'翻译训练', icon:'译', tag:'出题 · 自己译 · 老师改', chips:[], greet:'先自己译一版，提交后老师给你修改和得分点。'}
+};
+
+const BOARDS = {
+  grammar: {
+    name:'语法', icon:'法', color:'#1f5c4a', soft:'#e8f0ec',
+    sub:'虚拟语气 · 非谓语 · 从句',
+    modes:['teach','deep','socratic','quiz'], defaultMode:'teach',
+    heroTitle:'语法别死背规则，先抓<em>高频考点</em>',
+    heroDesc:'上海卷语法填空只有 10 分，但考点高度集中。告诉我你卡在哪，我先给一句话结论，再拆“为什么错、高考怎么变”。',
+    quick:[
+      {t:'虚拟语气', s:'if 省略为什么倒装', mode:'teach', p:'虚拟语气里 if 省略后为什么倒装？结合上海卷语法填空讲清楚。'},
+      {t:'非谓语', s:'doing / done 怎么选', mode:'teach', p:'非谓语动词 doing 和 done 怎么判断？给我一个可操作的判定流程。'},
+      {t:'从句边界', s:'定语从句还是同位语', mode:'deep', p:'定语从句和同位语从句怎么划界？用最小对比讲透。'},
+      {t:'现场出题', s:'5 道语法填空', mode:'quiz', p:'出5道语法填空题，覆盖虚拟语气、非谓语和从句，难度贴近上海高考。'}
+    ]
+  },
+  vocab: {
+    name:'词汇', icon:'词', color:'#c05621', soft:'#fbeee2',
+    sub:'十一选十 · 词块 · 辨析',
+    modes:['vocab','teach','quiz','deep','socratic'], defaultMode:'vocab',
+    heroTitle:'词汇不靠死记，靠<em>词块和辨析</em>',
+    heroDesc:'十一选十、完形、翻译都在考“词在语境里怎么用”。发我一个词，我给你高考向的词汇卡；也可以直接练十一选十。',
+    quick:[
+      {t:'十一选十', s:'两个词之间总犹豫', mode:'teach', p:'十一选十总在两个词之间犹豫，给我一套“先判词性、再看搭配”的流程。'},
+      {t:'易混词', s:'affect / effect 怎么分', mode:'vocab', p:'辨析 affect 和 effect，给我搭配、例句和高考常见考法。'},
+      {t:'熟词僻义', s:'这个词高考考哪个义项', mode:'vocab', p:'举例说明上海高考常考的熟词僻义，并告诉我怎么在阅读里判断。'},
+      {t:'词汇出题', s:'1 篇十一选十', mode:'quiz', p:'出1篇十一选十，11 个词 10 个空，难度贴近上海高考。'}
+    ]
+  },
+  wordquiz: {
+    name:'抽词', icon:'抽', color:'#7a5c1f', soft:'#f7f0dd',
+    sub:'随机抽词 · 中英互译 · 连对',
+    kind:'wordlab',
+    modes:['wordquiz'], defaultMode:'wordquiz',
+    heroTitle:'抽一个词，考考自己',
+    heroDesc:''
+  },
+  dictation: {
+    name:'默写', icon:'写', color:'#2f5d7a', soft:'#e6f0f6',
+    sub:'看中文 · 填例句 · 连对',
+    kind:'dictation',
+    modes:['dictation'], defaultMode:'dictation',
+    heroTitle:'看中文，填例句',
+    heroDesc:''
+  },
+  rare: {
+    name:'僻义', icon:'僻', color:'#6b4c8a', soft:'#f0eaf6',
+    sub:'熟词僻义 · 抽查 · 默写',
+    kind:'rarelab',
+    modes:['rare'], defaultMode:'rare',
+    heroTitle:'一个熟词，考它的僻义',
+    heroDesc:''
+  },
+  reading: {
+    name:'阅读', icon:'读', color:'#2f5d8a', soft:'#e8eef6',
+    sub:'C 篇 · 完形 · 长难句',
+    modes:['teach','deep','socratic','quiz'], defaultMode:'teach',
+    heroTitle:'阅读不是逐句翻译，是<em>定位和证据链</em>',
+    heroDesc:'阅读 C 篇、完形、长难句，丢分通常不是“没读懂”，而是“没找到证据句”。发我文章或题目，我带你标定位、排干扰。',
+    quick:[
+      {t:'C 篇定位', s:'题干关键词怎么找', mode:'teach', p:'阅读 C 篇怎么定位？给我一套从题干关键词到证据句的流程。'},
+      {t:'长难句', s:'一句话拆成主谓宾', mode:'deep', p:'长难句怎么拆？用最小对比讲清楚主干、修饰和插入成分。'},
+      {t:'完形', s:'上下文线索怎么抓', mode:'teach', p:'完形填空怎么抓上下文线索？给我一套可操作的判断顺序。'},
+      {t:'阅读出题', s:'4 道阅读选择', mode:'quiz', p:'出4道阅读选择题，贴近上海高考 C 篇难度，附定位证据。'}
+    ]
+  },
+  translate: {
+    name:'翻译', icon:'译', color:'#6b4c8a', soft:'#f0eaf6',
+    sub:'四字格 · 句型 · 得分点',
+    modes:['translate','deep','quiz','socratic'], defaultMode:'translate',
+    heroTitle:'翻译丢分，多半不是单词，是<em>句型没搭对</em>',
+    heroDesc:'上海翻译 4 句 15 分，考句型、词块、四字格。发中文原句，先自己译一版；我按得分点拆，再给你稳妥版和高分版。',
+    quick:[
+      {t:'四字格', s:'成语怎么译才像人话', mode:'translate', p:'四字格和成语翻译怎么拿满分？用我资料里的四字格汇编举例。'},
+      {t:'一句多译', s:'稳妥版 vs 高分版', mode:'translate', p:'给我一个句子，演示稳妥版和高分版的差别，并标出加分点。'},
+      {t:'得分点', s:'翻译总丢分在哪', mode:'deep', p:'翻译总丢分的三个原因是什么？按句型、词块、语法细节拆开讲。'},
+      {t:'翻译出题', s:'4 句上海题型', mode:'quiz', p:'出4句翻译，难度贴近上海高考，附参考译文和得分点。'}
+    ]
+  },
+  translab: {
+    name:'译练', icon:'译', color:'#2f6b5a', soft:'#e6f2ee',
+    sub:'翻译训练 · 出题 · 批改',
+    kind:'translab',
+    modes:['translab'], defaultMode:'translab',
+    heroTitle:'先自己译，再让老师改',
+    heroDesc:''
+  },
+  writing: {
+    name:'作文', icon:'文', color:'#a33a2a', soft:'#f8eae6',
+    sub:'25 分制 · 开头段 · 续写',
+    modes:['essay','teach','deep','quiz'], defaultMode:'essay',
+    heroTitle:'作文提分，先从<em>每一段的功能</em>改起',
+    heroDesc:'指导性写作 25 分：内容 10 + 语言 10 + 结构 5。把作文贴进来，我逐段挑错；也可以先练开头、结尾和续写。',
+    quick:[
+      {t:'贴作文批改', s:'25 分制逐段打分', mode:'essay', focus:true, p:'把作文全文贴在这里，或点 📷 上传照片…'},
+      {t:'18 → 22 分', s:'最大提分空间在哪', mode:'essay', p:'作文怎么从18分到22分？给我三个最值得先改的地方。'},
+      {t:'开头段', s:'三句话抓住阅卷老师', mode:'teach', p:'上海高考作文开头段怎么写？给我三种可套用的开头结构。'},
+      {t:'续写', s:'怎么接住前文情绪', mode:'teach', p:'读后续写怎么接住前文的情绪和线索？给我一套落笔前的检查清单。'}
+    ]
+  },
+  summary: {
+    name:'概要', icon:'概', color:'#2a6f6a', soft:'#e6f2f0',
+    sub:'找要点 · 合并 · 60 词',
+    modes:['summary','teach','deep','quiz'], defaultMode:'summary',
+    heroTitle:'概要写作，先学会<em>删掉细节</em>',
+    heroDesc:'10 分概要，核心不是“写短”，而是“留对”。发原文，我带你找主旨句、合并同类项，再压到 55–65 词。',
+    quick:[
+      {t:'找主旨', s:'主题句通常在哪', mode:'summary', p:'概要怎么找主旨句？给我一套从段落结构判断的方法。'},
+      {t:'压到 60 词', s:'哪些细节必须删', mode:'summary', p:'把一段原文压到60词，哪些细节必须删？给我一个操作顺序。'},
+      {t:'批改概要', s:'要点 / 语言 / 连贯', mode:'summary', p:'帮我改一篇概要，按要点覆盖、语言准确、衔接连贯、字数四项打分。'},
+      {t:'概要出题', s:'给一段原文练手', mode:'quiz', p:'给一段适合上海高考概要写作的原文，让我现场写60词概要。'}
+    ]
+  },
+  listening: {
+    name:'听说', icon:'听', color:'#8a6a1f', soft:'#f6f0df',
+    sub:'人机对话 · 复述 · 语音',
+    modes:['listen','socratic','deep'], defaultMode:'listen',
+    heroTitle:'听说不是背模板，是<em>把信息说完整</em>',
+    heroDesc:'上海听说 10 分，人机对话。选一个场景，我演对话，你复述或回答；我按信息点、完整句、语音语调给你反馈。',
+    quick:[
+      {t:'机场场景', s:'值机 / 转机高频词块', mode:'listen', p:'模拟一段机场值机对话，先给高频词块，再让我复述。'},
+      {t:'餐厅场景', s:'点餐 / 投诉怎么开口', mode:'listen', p:'模拟一段餐厅点餐对话，我演顾客，你演服务员，然后互换。'},
+      {t:'复述评分', s:'信息点漏在哪', mode:'listen', p:'我复述一段英文，你按信息点、完整句、语音语调给我打分。'},
+      {t:'连读弱读', s:'听力总听不清', mode:'deep', p:'连读、弱读、失去爆破怎么练？给我一套每天 10 分钟的练法。'}
+    ]
+  }
+};
+
+/* ================= 状态 ================= */
+const STORE_KEY = 'lu_teacher_boards_v3';
+let board = 'grammar';
+let mode = 'teach';
+let streaming = false, abortCtl = null, lastSources = [], quizState = null;
+let boardState = {};
+let clearArmed = 0;
+const WORD_STORE_KEY = 'lu_teacher_wordlab_v1';
+let wordState = null;
+let wordLoading = false;
+let wordBankInfo = {words:0, phrases:0, sources:0};
+const DICT_STORE_KEY = 'lu_teacher_dictation_v1';
+let dictState = null;
+let dictLoading = false;
+const RARE_STORE_KEY = 'lu_teacher_rare_v1';
+let rareState = null;
+let rareLoading = false;
+let rareInfo = {count:0, dictation:0};
+const TRANS_STORE_KEY = 'lu_teacher_translab_v1';
+let transState = null;
+let transLoading = false;
+let transGrading = false;
+let transInfo = {count:0};
+
+function blankState(id){
+  return {mode: BOARDS[id].defaultMode, messages: [], scroll: 0};
+}
+function cleanMsg(m){
+  if(!m || typeof m !== 'object') return null;
+  if(m.role !== 'user' && m.role !== 'ai') return null;
+  return {
+    role: m.role,
+    text: typeof m.text === 'string' ? m.text.slice(0, 5000) : '',
+    raw: typeof m.raw === 'string' ? m.raw.slice(0, 14000) : '',
+    meta: typeof m.meta === 'string' ? m.meta.slice(0, 300) : '',
+    sources: Array.isArray(m.sources) ? m.sources.slice(0, 8) : [],
+    quiz: m.quiz && typeof m.quiz === 'object' ? m.quiz : null,
+    error: typeof m.error === 'string' ? m.error.slice(0, 800) : '',
+    mode: MODES[m.mode] ? m.mode : 'teach',
+    ts: Number(m.ts) || 0
+  };
+}
+function loadState(){
+  let saved = null;
+  try{ saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); }catch(e){ saved = null; }
+  for(const id in BOARDS){
+    const st = blankState(id);
+    const src = saved && saved.boards ? saved.boards[id] : null;
+    if(src && Array.isArray(src.messages)){
+      st.mode = BOARDS[id].modes.includes(src.mode) ? src.mode : BOARDS[id].defaultMode;
+      st.messages = src.messages.map(cleanMsg).filter(Boolean).slice(-80);
+      st.scroll = Math.max(0, Number(src.scroll) || 0);
+    }
+    boardState[id] = st;
+  }
+  if(saved && BOARDS[saved.board]) board = saved.board;
+}
+function saveState(){
+  const payload = {board, boards: boardState};
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(payload)); }
+  catch(e){
+    for(const id in boardState) boardState[id].messages = boardState[id].messages.slice(-20);
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(payload)); }catch(e2){}
+  }
+}
+function todayKey(){
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function loadWordState(){
+  const def = {direction:'en2zh', kind:'word', date:todayKey(), total:0, correct:0, streak:0, best:0, seen:[]};
+  try{
+    const raw = JSON.parse(localStorage.getItem(WORD_STORE_KEY) || 'null');
+    if(raw && typeof raw === 'object'){
+      for(const k of ['direction','kind','date','total','correct','streak','best']) if(k in raw) def[k] = raw[k];
+      if(Array.isArray(raw.seen)) def.seen = raw.seen.slice(-10);
+    }
+  }catch(e){}
+  if(def.direction !== 'zh2en') def.direction = 'en2zh';
+  if(def.kind !== 'phrase') def.kind = 'word';
+  if(def.date !== todayKey()){ def.date = todayKey(); def.total = 0; def.correct = 0; }
+  wordState = def;
+}
+function saveWordState(){
+  if(!wordState) return;
+  try{ localStorage.setItem(WORD_STORE_KEY, JSON.stringify(wordState)); }catch(e){}
+}
+function loadDictState(){
+  const def = {date:todayKey(), total:0, correct:0, streak:0, best:0, seen:[], current:null,
+               answered:false, typed:'', wasCorrect:null, selfGraded:false, hint:false};
+  try{
+    const raw = JSON.parse(localStorage.getItem(DICT_STORE_KEY) || 'null');
+    if(raw && typeof raw === 'object'){
+      for(const k of ['date','total','correct','streak','best']) if(k in raw) def[k] = raw[k];
+      if(Array.isArray(raw.seen)) def.seen = raw.seen.slice(-10);
+    }
+  }catch(e){}
+  if(def.date !== todayKey()){ def.date = todayKey(); def.total = 0; def.correct = 0; }
+  dictState = def;
+}
+function saveDictState(){
+  if(!dictState) return;
+  try{ localStorage.setItem(DICT_STORE_KEY, JSON.stringify(dictState)); }catch(e){}
+}
+function loadRareState(){
+  const def = {date:todayKey(), mode:'check', total:0, correct:0, streak:0, best:0, seen:[],
+               current:null, answered:false, selected:null, typed:'', wasCorrect:null,
+               selfGraded:false, hint:false};
+  try{
+    const raw = JSON.parse(localStorage.getItem(RARE_STORE_KEY) || 'null');
+    if(raw && typeof raw === 'object'){
+      for(const k of ['date','mode','total','correct','streak','best']) if(k in raw) def[k] = raw[k];
+      if(Array.isArray(raw.seen)) def.seen = raw.seen.slice(-10);
+    }
+  }catch(e){}
+  if(def.mode !== 'dictation') def.mode = 'check';
+  if(def.date !== todayKey()){ def.date = todayKey(); def.total = 0; def.correct = 0; }
+  rareState = def;
+}
+function saveRareState(){
+  if(!rareState) return;
+  try{ localStorage.setItem(RARE_STORE_KEY, JSON.stringify(rareState)); }catch(e){}
+}
+function loadTransState(){
+  const def = {date:todayKey(), total:0, scoreSum:0, best:0, seen:[],
+               current:null, answered:false, typed:'', feedback:null};
+  try{
+    const raw = JSON.parse(localStorage.getItem(TRANS_STORE_KEY) || 'null');
+    if(raw && typeof raw === 'object'){
+      for(const k of ['total','scoreSum','best']) if(k in raw) def[k] = Number(raw[k]) || 0;
+      if(typeof raw.date === 'string') def.date = raw.date;
+      if(Array.isArray(raw.seen)) def.seen = raw.seen.slice(-10);
+      if(raw.current && typeof raw.current === 'object') def.current = raw.current;
+      if(raw.feedback && typeof raw.feedback === 'object') def.feedback = raw.feedback;
+      def.answered = !!raw.answered;
+      def.typed = typeof raw.typed === 'string' ? raw.typed : '';
+    }
+  }catch(e){}
+  if(def.date !== todayKey()){
+    def.date = todayKey(); def.total = 0; def.scoreSum = 0; def.best = 0;
+    def.current = null; def.answered = false; def.typed = ''; def.feedback = null;
+  }
+  transState = def;
+}
+function saveTransState(){
+  if(!transState) return;
+  try{ localStorage.setItem(TRANS_STORE_KEY, JSON.stringify(transState)); }catch(e){}
+}
+function trimBoard(){
+  const arr = boardState[board].messages;
+  if(arr.length > 80) arr.splice(0, arr.length - 80);
+}
+function toast(text){
+  const el = $('#toast');
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>el.classList.remove('show'), 2200);
+}
+
+/* ================= Markdown ================= */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function escAttr(s){return esc(s).replace(/"/g,'&quot;')}
+function inline(s){
+  s = esc(s);
+  s = s.replace(/`([^`]+)`/g,'<code>$1</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  s = s.replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>');
+  return s;
+}
+function md(src){
+  const lines = String(src || '').split('\n');
+  let html = '', list = null, para = [], inCode = false, code = [];
+  const flushPara = () => { if(para.length){ html += '<p>'+para.map(inline).join('<br>')+'</p>'; para=[]; } };
+  const closeList = () => { if(list){ html += '</'+list+'>'; list=null; } };
+  for(let i=0;i<lines.length;i++){
+    let l = lines[i];
+    if(/^```/.test(l)){
+      if(inCode){ html += '<pre>'+esc(code.join('\n'))+'</pre>'; code=[]; inCode=false; }
+      else { flushPara(); closeList(); inCode=true; }
+      continue;
+    }
+    if(inCode){ code.push(l); continue; }
+    if(!l.trim()){ flushPara(); closeList(); continue; }
+    let m;
+    if(m = l.match(/^(#{1,4})\s+(.*)$/)){
+      flushPara(); closeList();
+      const lv = Math.min(m[1].length+1,4);
+      html += `<h${lv}>${inline(m[2])}</h${lv}>`; continue;
+    }
+    if(/^\s*([-*_])\1{2,}\s*$/.test(l)){ flushPara(); closeList(); html+='<hr>'; continue; }
+    if(m = l.match(/^\s*[-*+]\s+(.*)$/)){
+      flushPara(); if(list!=='ul'){ closeList(); html+='<ul>'; list='ul'; }
+      html += '<li>'+inline(m[1])+'</li>'; continue;
+    }
+    if(m = l.match(/^\s*\d+[.)]\s+(.*)$/)){
+      flushPara(); if(list!=='ol'){ closeList(); html+='<ol>'; list='ol'; }
+      html += '<li>'+inline(m[1])+'</li>'; continue;
+    }
+    if(m = l.match(/^\s*>\s?(.*)$/)){ flushPara(); closeList(); html += '<blockquote>'+inline(m[1])+'</blockquote>'; continue; }
+    if(/^\s*\|.*\|\s*$/.test(l) && i+1<lines.length && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i+1])){
+      flushPara(); closeList();
+      const rows=[]; let j=i;
+      while(j<lines.length && /^\s*\|.*\|\s*$/.test(lines[j])){ rows.push(lines[j]); j++; }
+      const cells = r => r.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim());
+      let t='<table><thead><tr>'+cells(rows[0]).map(c=>'<th>'+inline(c)+'</th>').join('')+'</tr></thead><tbody>';
+      for(let k=2;k<rows.length;k++) t+='<tr>'+cells(rows[k]).map(c=>'<td>'+inline(c)+'</td>').join('')+'</tr>';
+      t+='</tbody></table>'; html+=t; i=j-1; continue;
+    }
+    para.push(l);
+  }
+  if(inCode) html += '<pre>'+esc(code.join('\n'))+'</pre>';
+  flushPara(); closeList();
+  return html;
+}
+
+/* ================= 消息 ================= */
+function addMsg(role, text='', opts={}){
+  const hero = $('#hero'); if(hero) hero.style.display='none';
+  const wrap = document.createElement('div');
+  wrap.className = 'msg ' + (role==='user'?'user':'ai');
+  wrap.innerHTML = `<div class="avatar">${role==='user'?'我':'陆'}</div>
+    <div class="bubble"><div class="content"></div><div class="msg-meta"></div></div>`;
+  inner.appendChild(wrap);
+  const content = wrap.querySelector('.content');
+  if(role==='user') content.innerHTML = md(text);
+  let item = null;
+  if(opts.record !== false){
+    item = {role, text: role==='user'?text:'', raw:'', meta:'', sources:[], quiz:null, error:'', mode, ts:Date.now()};
+    boardState[board].messages.push(item);
+    trimBoard();
+    renderBoards();
+  }
+  scrollBottom();
+  return {wrap, content, meta: wrap.querySelector('.msg-meta'), item};
+}
+function scrollBottom(force=false){
+  const near = chatEl.scrollHeight - chatEl.scrollTop - chatEl.clientHeight < 220;
+  if(force || near) chatEl.scrollTop = chatEl.scrollHeight;
+}
+function statusMsg(text){
+  const m = addMsg('ai');
+  m.content.innerHTML = `<p style="color:#8a938e">${esc(text)}</p>`;
+  return m;
+}
+
+/* ================= 分区与渲染 ================= */
+function renderBoards(){
+  const el = $('#boards');
+  el.innerHTML = Object.entries(BOARDS).map(([id,b])=>{
+    const n = boardState[id].messages.filter(m=>m.role==='user').length;
+    return `<button class="board ${id===board?'active':''}" data-board="${id}"
+      style="--bc:${b.color};--bcs:${b.soft}" title="${esc(b.name)}：${esc(b.sub)}">
+      <span class="bico">${b.icon}</span><span class="bname">${b.name}</span>
+      ${n?`<span class="bcount">${n>99?'99+':n}</span>`:''}
+    </button>`;
+  }).join('');
+  el.querySelectorAll('.board').forEach(btn=>btn.onclick=()=>switchBoard(btn.dataset.board));
+}
+function renderModes(){
+  const b = BOARDS[board];
+  const el = $('#modes');
+  el.innerHTML = b.modes.map(id=>{
+    const m = MODES[id];
+    return `<button class="mode ${id===mode?'active':''}" data-mode="${id}">
+      <span class="ico">${m.icon}</span><span>${m.name}<small>${m.tag}</small></span>
+    </button>`;
+  }).join('');
+  el.querySelectorAll('.mode').forEach(btn=>btn.onclick=()=>applyMode(btn.dataset.mode));
+  $('#mode-count').textContent = b.modes.length + ' 种';
+}
+function syncModeUI(){
+  const cfg = MODES[mode] || MODES.teach;
+  document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active', b.dataset.mode===mode));
+  $('#chips').innerHTML = cfg.chips.map(c=>`<button class="chip">${esc(c)}</button>`).join('');
+  bindChips();
+  $('#input').placeholder = cfg.greet;
+}
+function updateChrome(){
+  const b = BOARDS[board], m = MODES[mode] || MODES.teach;
+  const ico = $('#board-ico');
+  ico.textContent = b.icon;
+  ico.style.background = b.soft;
+  ico.style.color = b.color;
+  $('#board-name').textContent = b.name;
+  $('#mode-tag').textContent = m.name === b.name ? m.tag : `${m.name} · ${m.tag}`;
+  $('#mode-tag').title = `${m.name}：${m.tag}`;
+  document.title = m.name === b.name ? `${b.name} · 陆老师` : `${b.name} · ${m.name} · 陆老师`;
+}
+function applyMode(m){
+  if(!MODES[m]) m = 'teach';
+  mode = m;
+  boardState[board].mode = m;
+  clearArmed = 0;
+  $('#btn-new').textContent = '＋ 新对话';
+  renderModes();
+  syncModeUI();
+  updateChrome();
+  saveState();
+}
+function heroNode(){
+  const b = BOARDS[board];
+  const sec = document.createElement('section');
+  sec.className = 'hero';
+  sec.id = 'hero';
+  sec.innerHTML = `<div class="eyebrow">SHANGHAI · GAOKAO ENGLISH · ${b.name}</div>
+    <h2>${b.heroTitle}</h2>
+    <p>${b.heroDesc}</p>
+    <div class="quick">${b.quick.map((q,i)=>`<button class="qcard" data-i="${i}"><b>${esc(q.t)}</b><span>${esc(q.s)}</span><i>↗</i></button>`).join('')}</div>`;
+  sec.querySelectorAll('.qcard').forEach(btn=>btn.onclick=()=>{
+    const q = b.quick[Number(btn.dataset.i)];
+    if(q.mode) applyMode(q.mode);
+    if(q.focus){ $('#input').focus(); toast(q.p || '把内容贴进来'); return; }
+    if(q.mode === 'quiz') makeQuiz(q.p); else send(q.p);
+  });
+  return sec;
+}
+
+/* ================= 抽词小程序 ================= */
+function shortSource(s){
+  if(!s) return '本地词库';
+  const bits = String(s).split('/');
+  return bits.length > 1 ? bits.slice(-2).join(' / ') : s;
+}
+function wordCardHTML(){
+  const c = wordState.current, st = wordState;
+  const isZh = c.direction === 'zh2en';
+  const isPhrase = c.kind === 'phrase';
+  const title = isZh
+    ? `<div class="wl-word zh">${esc(c.prompt || c.zh)}</div>`
+    : `<div class="wl-word ${isPhrase ? 'phrase' : ''}">${esc(c.en)}</div>`;
+  let body = '';
+  if(isZh){
+    body = `${title}
+      <div class="wl-pos">${esc(c.pos || '')}</div>
+      <div class="wl-ask">写出对应的英文${isPhrase ? '词组' : '单词'}，拼写要准确。</div>
+      <input id="wl-input" class="wl-input" autocomplete="off" spellcheck="false"
+        placeholder="在这里写英文…" value="${escAttr(st.typed || '')}" ${st.answered ? 'disabled' : ''}>
+      ${st.answered ? '' : `<div class="wl-actions">
+        <button class="wl-btn primary" id="wl-submit">提交答案</button>
+        <button class="wl-btn" id="wl-reveal">看答案</button>
+      </div>`}`;
+  }else{
+    const opts = (c.options || []).map((o,i)=>{
+      let cls = 'wl-option';
+      if(st.answered){
+        if(i === c.answerIndex) cls += ' right';
+        else if(i === st.selected) cls += ' wrong';
+      }
+      return `<button class="${cls}" data-opt="${i}" ${st.answered ? 'disabled' : ''}>${String.fromCharCode(65+i)}. ${esc(o)}</button>`;
+    }).join('');
+    body = `${title}
+      <div class="wl-pos">${esc(c.pos || '')}</div>
+      <div class="wl-ask">选出最常考的中文意思。</div>
+      <div class="wl-options">${opts}</div>
+      ${st.answered ? '' : `<div class="wl-actions"><button class="wl-btn" id="wl-reveal">看答案</button></div>`}`;
+  }
+  let feedback = '';
+  if(st.answered){
+    const ok = st.wasCorrect;
+    feedback = `<div class="wl-feedback ${ok ? 'ok' : 'bad'}">
+      <div>${ok ? '答对了' : '没答对'} · 参考答案：<b>${esc(c.zh)}</b></div>
+      <div style="margin-top:3px">${esc(c.en)} ${c.pos ? `<span style="color:#8a938e">${esc(c.pos)}</span>` : ''}</div>
+      <div class="wl-source">出处：${esc(shortSource(c.source))}</div>
+    </div>
+    <div class="wl-actions">
+      ${!ok && !st.selfGraded ? '<button class="wl-btn" id="wl-self">算我对</button>' : ''}
+      <button class="wl-btn primary" id="wl-next">下一词</button>
+    </div>`;
+  }
+  return `<div class="wl-topline">
+    <div class="wl-controls">
+      <div class="wl-dir">
+        <button class="wl-tab ${!isZh ? 'active' : ''}" data-dir="en2zh">英 → 中</button>
+        <button class="wl-tab ${isZh ? 'active' : ''}" data-dir="zh2en">中 → 英</button>
+      </div>
+      <div class="wl-dir">
+        <button class="wl-tab ${!isPhrase ? 'active' : ''}" data-kind="word">单词</button>
+        <button class="wl-tab ${isPhrase ? 'active' : ''}" data-kind="phrase">词组</button>
+      </div>
+    </div>
+    <button class="wl-ghost" id="wl-skip">换一个</button>
+  </div>
+  ${body}
+  ${feedback}`;
+}
+function renderWordLab(){
+  const st = wordState;
+  const info = wordBankInfo;
+  const rate = st.total ? Math.round(st.correct / st.total * 100) : 0;
+  let card = '';
+  if(wordLoading){
+    card = `<div class="wl-empty"><div class="wl-big">…</div><h3>正在抽词</h3><p>从词库里随机挑一个。</p></div>`;
+  }else if(!st.current){
+    card = `<div class="wl-empty">
+      <div class="wl-big">词</div>
+      <h3>准备好了吗？</h3>
+      <p>${info.words ? `从 ${info.words.toLocaleString()} 个上海高考词条 / ${info.phrases.toLocaleString()} 个词组里随机抽一个。` : '从本地上海高考词库里随机抽一个。'}</p>
+      <button class="wl-primary" id="wl-draw">抽一个词</button>
+    </div>`;
+  }else{
+    card = wordCardHTML();
+  }
+  inner.innerHTML = `<section class="wordlab">
+    <div class="wl-head">
+      <div>
+        <div class="eyebrow">VOCAB LAB · 上海高考词库</div>
+        <h2>抽一个词，考考自己</h2>
+        <p>英→中四选一，中→英拼写。答完看答案，点“算我对”可以纠正机器误判。</p>
+      </div>
+      <div class="wl-stats">
+        <div class="wl-stat"><b>${st.correct}/${st.total}</b><span>今日正确</span></div>
+        <div class="wl-stat"><b>${st.streak}</b><span>连对</span></div>
+        <div class="wl-stat"><b>${st.best}</b><span>最佳连对</span></div>
+      </div>
+    </div>
+    <div class="wl-card" id="wl-card">${card}</div>
+    <div class="wl-tip">${info.words ? `词库 ${info.words.toLocaleString()} 词 / ${info.phrases.toLocaleString()} 词组 · 正确率 ${rate}% · ` : ''}内容来自你的上海高考资料</div>
+  </section>`;
+  $('#wl-draw') && ($('#wl-draw').onclick = ()=>drawWord(st.direction));
+  $('#wl-skip') && ($('#wl-skip').onclick = ()=>drawWord(st.direction));
+  $('#wl-reveal') && ($('#wl-reveal').onclick = revealWord);
+  $('#wl-next') && ($('#wl-next').onclick = ()=>drawWord(st.direction));
+  $('#wl-self') && ($('#wl-self').onclick = selfGradeWord);
+  $('#wl-submit') && ($('#wl-submit').onclick = submitWord);
+  document.querySelectorAll('.wl-tab[data-dir]').forEach(b=>b.onclick=()=>setWordDirection(b.dataset.dir));
+  document.querySelectorAll('.wl-tab[data-kind]').forEach(b=>b.onclick=()=>setWordKind(b.dataset.kind));
+  document.querySelectorAll('.wl-option').forEach(b=>b.onclick=()=>answerWord(Number(b.dataset.opt)));
+  const wi = $('#wl-input');
+  if(wi){
+    wi.addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); submitWord(); } });
+    if(!st.answered) wi.focus();
+  }
+}
+function normalizeWord(s){
+  return String(s || '').toLowerCase().replace(/[’']/g, "'").replace(/\./g, '').replace(/\s+/g, ' ').trim();
+}
+async function drawWord(dir){
+  if(wordLoading) return;
+  if(!wordState) return;
+  wordState.direction = dir;
+  wordState.current = null;
+  wordState.answered = false;
+  wordState.selected = null;
+  wordState.wasCorrect = null;
+  wordState.selfGraded = false;
+  wordState.typed = '';
+  wordLoading = true;
+  saveWordState();
+  if(board === 'wordquiz') renderWordLab();
+  const targetBoard = board;
+  try{
+    const exclude = encodeURIComponent((wordState.seen || []).join(','));
+    const res = await fetch(`/api/words/draw?direction=${encodeURIComponent(dir)}&kind=${encodeURIComponent(wordState.kind)}&exclude=${exclude}`);
+    const data = await res.json();
+    if(!res.ok || data.error) throw new Error(data.error || ('HTTP ' + res.status));
+    wordState.current = data;
+    wordState.seen = [...(wordState.seen || []), data.en].slice(-8);
+    saveWordState();
+  }catch(e){
+    toast('抽词失败：' + e.message);
+  }finally{
+    wordLoading = false;
+    if(board === 'wordquiz' && targetBoard === 'wordquiz') renderWordLab();
+  }
+}
+function setWordDirection(dir){
+  if(!wordState || wordState.direction === dir) return;
+  drawWord(dir);
+}
+function setWordKind(kind){
+  if(!wordState || wordState.kind === kind) return;
+  wordState.kind = kind;
+  drawWord(wordState.direction);
+}
+function markWordAnswer(ok, selected){
+  const st = wordState, c = st.current;
+  if(!c || st.answered) return;
+  st.answered = true;
+  st.selected = selected == null ? null : selected;
+  st.wasCorrect = !!ok;
+  st.total += 1;
+  st.prevStreak = st.streak;
+  if(ok){
+    st.correct += 1;
+    st.streak += 1;
+    st.best = Math.max(st.best, st.streak);
+  }else{
+    st.streak = 0;
+  }
+  saveWordState();
+  renderWordLab();
+}
+function answerWord(i){
+  const c = wordState.current;
+  if(!c || wordState.answered) return;
+  markWordAnswer(i === c.answerIndex, i);
+}
+function submitWord(){
+  const c = wordState.current;
+  if(!c || wordState.answered) return;
+  const el = $('#wl-input');
+  const val = (el ? el.value : '').trim();
+  if(!val){ toast('先写一个答案'); if(el) el.focus(); return; }
+  wordState.typed = val;
+  const answer = c.answer || c.en || '';
+  markWordAnswer(normalizeWord(val) === normalizeWord(answer), null);
+}
+function revealWord(){
+  const st = wordState;
+  if(!st || !st.current || st.answered) return;
+  st.answered = true;
+  st.selected = null;
+  st.wasCorrect = false;
+  st.revealed = true;
+  st.total += 1;
+  st.prevStreak = st.streak;
+  st.streak = 0;
+  saveWordState();
+  renderWordLab();
+}
+function selfGradeWord(){
+  const st = wordState;
+  if(!st || !st.current || !st.answered || st.wasCorrect || st.selfGraded) return;
+  st.selfGraded = true;
+  st.wasCorrect = true;
+  st.correct += 1;
+  st.streak = Math.max(1, (st.prevStreak || 0) + 1);
+  st.best = Math.max(st.best, st.streak);
+  saveWordState();
+  renderWordLab();
+}
+async function loadWordStats(){
+  try{
+    const r = await fetch('/api/words/stats');
+    const j = await r.json();
+    wordBankInfo = {words: j.words || 0, phrases: j.phrases || 0, sources: j.sources || 0};
+    if(board === 'wordquiz') renderWordLab();
+  }catch(e){}
+}
+
+/* ================= 默写 ================= */
+function dictSentenceHTML(c, st){
+  let s = esc(c.sentence || '');
+  if(st.answered){
+    s = s.replace(/_{2,}/g, `<b class="dict-answer">${esc(c.answer || '')}</b>`);
+  }else{
+    s = s.replace(/_{2,}/g, '<span class="dict-blank">____</span>');
+  }
+  return s;
+}
+function dictFeedbackHTML(c, st){
+  const ok = st.wasCorrect;
+  const label = st.selfGraded ? '已标记为答对' : (ok ? '填对了' : '没填对');
+  return `<div class="wl-feedback ${ok ? 'ok' : 'bad'}">
+    <div>${label} · 答案：<b>${esc(c.answer || '')}</b></div>
+    <div style="margin-top:3px">${esc(c.zh || '')} ${c.pos ? `<span style="color:#8a938e">${esc(c.pos)}</span>` : ''}</div>
+    ${c.translation ? `<div class="dict-trans">${esc(c.translation)}</div>` : ''}
+    <div class="dict-source">出处：${esc(shortSource(c.source))}</div>
+  </div>
+  <div class="dict-actions">
+    ${!ok && !st.selfGraded ? '<button class="wl-btn" id="dict-self">算我对</button>' : ''}
+    <button class="wl-btn primary" id="dict-next">下一题</button>
+  </div>`;
+}
+function dictCardHTML(){
+  const c = dictState.current, st = dictState;
+  return `<div class="dict-topline">
+    <span class="dict-label">看中文 · 填出例句里的词</span>
+    <button class="wl-ghost" id="dict-skip">换一题</button>
+  </div>
+  <div class="dict-zh">${esc(c.zh || '')}</div>
+  <div class="dict-pos">${esc(c.pos || '')}</div>
+  <div class="dict-sentence">${dictSentenceHTML(c, st)}</div>
+  <input id="dict-input" class="dict-input" autocomplete="off" spellcheck="false"
+    placeholder="写出缺失的英文单词…" value="${escAttr(st.typed || '')}" ${st.answered ? 'disabled' : ''}>
+  ${st.answered ? '' : `<div class="dict-actions">
+    <button class="wl-btn primary" id="dict-submit">提交</button>
+    <button class="wl-btn" id="dict-hint">首字母提示</button>
+    <button class="wl-btn" id="dict-reveal">看答案</button>
+  </div>`}
+  ${st.hint && !st.answered ? `<div class="dict-hint">首字母：${esc(c.hint || '')}</div>` : ''}
+  ${st.answered ? dictFeedbackHTML(c, st) : ''}`;
+}
+function renderDictation(){
+  const st = dictState;
+  const info = wordBankInfo;
+  const rate = st.total ? Math.round(st.correct / st.total * 100) : 0;
+  let card = '';
+  if(dictLoading){
+    card = `<div class="dict-empty"><div class="dict-big">…</div><h3>正在出题</h3><p>本地 4B 正在造一个带空的例句，通常 1–3 秒。</p></div>`;
+  }else if(!st.current){
+    card = `<div class="dict-empty">
+      <div class="dict-big">写</div>
+      <h3>准备好了吗？</h3>
+      <p>我出中文义项和带空的英文例句，你填缺失的词。答完看翻译和出处。</p>
+      <button class="wl-primary" id="dict-start">出第一题</button>
+    </div>`;
+  }else{
+    card = dictCardHTML();
+  }
+  inner.innerHTML = `<section class="dict">
+    <div class="dict-head">
+      <div>
+        <div class="eyebrow">DICTATION · 看中文写英文</div>
+        <h2>看中文，填例句</h2>
+        <p>中文义项 + 带空例句，答案由本地 4B 现场造句。填完立即判分。</p>
+      </div>
+      <div class="wl-stats">
+        <div class="wl-stat"><b>${st.correct}/${st.total}</b><span>今日正确</span></div>
+        <div class="wl-stat"><b>${st.streak}</b><span>连对</span></div>
+        <div class="wl-stat"><b>${st.best}</b><span>最佳连对</span></div>
+      </div>
+    </div>
+    <div class="dict-card" id="dict-card">${card}</div>
+    <div class="wl-tip">${info.words ? `题库 ${info.words.toLocaleString()} 词 · 正确率 ${rate}% · ` : ''}例句由本地模型生成，答案以词库为准</div>
+  </section>`;
+  $('#dict-start') && ($('#dict-start').onclick = drawDictation);
+  $('#dict-skip') && ($('#dict-skip').onclick = drawDictation);
+  $('#dict-next') && ($('#dict-next').onclick = drawDictation);
+  $('#dict-submit') && ($('#dict-submit').onclick = submitDictation);
+  $('#dict-hint') && ($('#dict-hint').onclick = ()=>{ dictState.hint = true; renderDictation(); });
+  $('#dict-reveal') && ($('#dict-reveal').onclick = revealDictation);
+  $('#dict-self') && ($('#dict-self').onclick = selfGradeDictation);
+  const di = $('#dict-input');
+  if(di){
+    di.addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); submitDictation(); } });
+    if(!st.answered) di.focus();
+  }
+}
+async function drawDictation(){
+  if(dictLoading || !dictState) return;
+  dictLoading = true;
+  dictState.current = null;
+  dictState.answered = false;
+  dictState.typed = '';
+  dictState.wasCorrect = null;
+  dictState.selfGraded = false;
+  dictState.hint = false;
+  saveDictState();
+  if(board === 'dictation') renderDictation();
+  const targetBoard = board;
+  try{
+    const exclude = encodeURIComponent((dictState.seen || []).join(','));
+    const res = await fetch(`/api/dictation/next?kind=word&exclude=${exclude}`);
+    const data = await res.json();
+    if(!res.ok || data.error) throw new Error(data.error || ('HTTP ' + res.status));
+    dictState.current = data;
+    dictState.seen = [...(dictState.seen || []), data.en].slice(-8);
+    saveDictState();
+  }catch(e){
+    toast('出题失败：' + e.message);
+  }finally{
+    dictLoading = false;
+    if(board === 'dictation' && targetBoard === 'dictation') renderDictation();
+  }
+}
+function markDictAnswer(ok){
+  const st = dictState, c = st.current;
+  if(!c || st.answered) return;
+  st.answered = true;
+  st.wasCorrect = !!ok;
+  st.total += 1;
+  st.prevStreak = st.streak;
+  if(ok){
+    st.correct += 1;
+    st.streak += 1;
+    st.best = Math.max(st.best, st.streak);
+  }else{
+    st.streak = 0;
+  }
+  saveDictState();
+  renderDictation();
+}
+function submitDictation(){
+  const c = dictState && dictState.current;
+  if(!c || dictState.answered) return;
+  const el = $('#dict-input');
+  const val = (el ? el.value : '').trim();
+  if(!val){ toast('先写一个答案'); if(el) el.focus(); return; }
+  dictState.typed = val;
+  markDictAnswer(normalizeWord(val) === normalizeWord(c.answer || c.en || ''));
+}
+function revealDictation(){
+  const st = dictState;
+  if(!st || !st.current || st.answered) return;
+  st.answered = true;
+  st.wasCorrect = false;
+  st.revealed = true;
+  st.total += 1;
+  st.prevStreak = st.streak;
+  st.streak = 0;
+  saveDictState();
+  renderDictation();
+}
+function selfGradeDictation(){
+  const st = dictState;
+  if(!st || !st.current || !st.answered || st.wasCorrect || st.selfGraded) return;
+  st.selfGraded = true;
+  st.wasCorrect = true;
+  st.correct += 1;
+  st.streak = Math.max(1, (st.prevStreak || 0) + 1);
+  st.best = Math.max(st.best, st.streak);
+  saveDictState();
+  renderDictation();
+}
+
+/* ================= 熟词僻义 ================= */
+function rareSentenceHTML(c, st){
+  let s = esc(c.sentence || '');
+  if(st.answered){
+    s = s.replace(/_{2,}/g, `<b class="dict-answer">${esc(c.surface || c.answer || '')}</b>`);
+  }else{
+    s = s.replace(/_{2,}/g, '<span class="dict-blank">____</span>');
+  }
+  return s;
+}
+function rareFeedbackHTML(c, st){
+  const ok = st.wasCorrect;
+  const label = st.selfGraded ? '已标记为答对' : (ok ? '答对了' : '没答对');
+  const surfaceNote = c.mode === 'dictation' && c.answer
+    ? `<div class="rare-common">答案：<b>${esc(c.answer)}</b>${c.surface && c.surface.toLowerCase() !== c.answer.toLowerCase() ? `（原句词形 ${esc(c.surface)}）` : ''}</div>`
+    : '';
+  return `<div class="wl-feedback ${ok ? 'ok' : 'bad'}">
+    <div>${label} · 僻义：<b>${esc(c.rare || '')}</b></div>
+    <div class="rare-common">常见义：${esc(c.common || '')}</div>
+    ${surfaceNote}
+    ${c.example ? `<div class="dict-trans">${esc(c.example)}</div>` : ''}
+    ${c.translation ? `<div class="dict-trans">${esc(c.translation)}</div>` : ''}
+    <div class="dict-source">出处：${esc(shortSource(c.source))}${c.page ? ` · 第 ${c.page} 页` : ''}</div>
+  </div>
+  <div class="dict-actions">
+    ${!ok && !st.selfGraded ? '<button class="wl-btn" id="rare-self">算我对</button>' : ''}
+    <button class="wl-btn primary" id="rare-next">下一题</button>
+  </div>`;
+}
+function rareCardHTML(){
+  const c = rareState.current, st = rareState;
+  if(c.mode === 'check'){
+    const opts = (c.options || []).map((o,i)=>{
+      let cls = 'wl-option';
+      if(st.answered){
+        if(i === c.answerIndex) cls += ' right';
+        else if(i === st.selected) cls += ' wrong';
+      }
+      return `<button class="${cls}" data-ropt="${i}" ${st.answered ? 'disabled' : ''}>${String.fromCharCode(65+i)}. ${esc(o)}</button>`;
+    }).join('');
+    return `<div class="dict-topline">
+      <span class="dict-label">这个词的僻义是？</span>
+      <button class="wl-ghost" id="rare-skip">换一题</button>
+    </div>
+    <div class="rare-word">${esc(c.en)}</div>
+    <div class="rare-common">常见义：${esc(c.common || '')}</div>
+    <div class="rare-ask">选出它在高考里可能考的僻义。</div>
+    <div class="wl-options">${opts}</div>
+    ${st.answered ? rareFeedbackHTML(c, st) : `<div class="dict-actions"><button class="wl-btn" id="rare-reveal">看答案</button></div>`}`;
+  }
+  return `<div class="dict-topline">
+    <span class="dict-label">看僻义 · 填出例句里的词</span>
+    <button class="wl-ghost" id="rare-skip">换一题</button>
+  </div>
+  <div class="dict-zh">${esc(c.rare || '')}</div>
+  <div class="rare-common">常见义：${esc(c.common || '')}</div>
+  <div class="dict-sentence">${rareSentenceHTML(c, st)}</div>
+  <input id="rare-input" class="dict-input" autocomplete="off" spellcheck="false"
+    placeholder="写出缺失的英文单词…" value="${escAttr(st.typed || '')}" ${st.answered ? 'disabled' : ''}>
+  ${st.answered ? '' : `<div class="dict-actions">
+    <button class="wl-btn primary" id="rare-submit">提交</button>
+    <button class="wl-btn" id="rare-hint">首字母提示</button>
+    <button class="wl-btn" id="rare-reveal">看答案</button>
+  </div>`}
+  ${st.hint && !st.answered ? `<div class="dict-hint">首字母：${esc(c.hint || '')}</div>` : ''}
+  ${st.answered ? rareFeedbackHTML(c, st) : ''}`;
+}
+function renderRareLab(){
+  const st = rareState;
+  const info = rareInfo;
+  const rate = st.total ? Math.round(st.correct / st.total * 100) : 0;
+  let card = '';
+  if(rareLoading){
+    card = `<div class="dict-empty"><div class="dict-big">…</div><h3>正在抽题</h3><p>从 ${info.count || '本地'} 条熟词僻义里随机抽一条。</p></div>`;
+  }else if(!st.current){
+    card = `<div class="dict-empty">
+      <div class="dict-big">僻</div>
+      <h3>${st.mode === 'check' ? '抽查一个熟词' : '默写一个熟词'}</h3>
+      <p>${st.mode === 'check' ? '随机抽一个熟词，选出它的僻义。' : '看僻义和带空例句，填出这个词。'}</p>
+      <button class="wl-primary" id="rare-start">${st.mode === 'check' ? '开始抽查' : '开始默写'}</button>
+    </div>`;
+  }else{
+    card = rareCardHTML();
+  }
+  inner.innerHTML = `<section class="dict rare">
+    <div class="dict-head">
+      <div>
+        <div class="eyebrow">RARE SENSES · 熟词僻义</div>
+        <h2>一个熟词，考它的僻义</h2>
+        <p>上海高考阅读和完形最爱考“认识这个词，却不知道这个义项”。先抽查，再默写。</p>
+      </div>
+      <div class="wl-stats">
+        <div class="wl-stat"><b>${st.correct}/${st.total}</b><span>今日正确</span></div>
+        <div class="wl-stat"><b>${st.streak}</b><span>连对</span></div>
+        <div class="wl-stat"><b>${st.best}</b><span>最佳连对</span></div>
+      </div>
+    </div>
+    <div class="rare-tabs">
+      <button class="wl-tab ${st.mode === 'check' ? 'active' : ''}" data-rmode="check">抽查</button>
+      <button class="wl-tab ${st.mode === 'dictation' ? 'active' : ''}" data-rmode="dictation">默写</button>
+    </div>
+    <div class="dict-card" id="rare-card">${card}</div>
+    <div class="wl-tip">${info.count ? `题库 ${info.count} 条 · 可默写 ${info.dictation} 条 · 正确率 ${rate}% · ` : ''}来源：上海高考英语熟词偏义表</div>
+  </section>`;
+  $('#rare-start') && ($('#rare-start').onclick = drawRare);
+  $('#rare-skip') && ($('#rare-skip').onclick = drawRare);
+  $('#rare-next') && ($('#rare-next').onclick = drawRare);
+  $('#rare-submit') && ($('#rare-submit').onclick = submitRare);
+  $('#rare-hint') && ($('#rare-hint').onclick = ()=>{ rareState.hint = true; renderRareLab(); });
+  $('#rare-reveal') && ($('#rare-reveal').onclick = revealRare);
+  $('#rare-self') && ($('#rare-self').onclick = selfGradeRare);
+  document.querySelectorAll('[data-rmode]').forEach(b=>b.onclick=()=>setRareMode(b.dataset.rmode));
+  document.querySelectorAll('.wl-option[data-ropt]').forEach(b=>b.onclick=()=>answerRare(Number(b.dataset.ropt)));
+  const ri = $('#rare-input');
+  if(ri){
+    ri.addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); submitRare(); } });
+    if(!st.answered) ri.focus();
+  }
+}
+async function loadRareStats(){
+  try{
+    const r = await fetch('/api/rare/stats');
+    const j = await r.json();
+    rareInfo = {count: j.count || 0, dictation: j.dictation || 0};
+    if(board === 'rare') renderRareLab();
+  }catch(e){}
+}
+async function drawRare(){
+  if(rareLoading || !rareState) return;
+  rareLoading = true;
+  rareState.current = null;
+  rareState.answered = false;
+  rareState.selected = null;
+  rareState.typed = '';
+  rareState.wasCorrect = null;
+  rareState.selfGraded = false;
+  rareState.hint = false;
+  saveRareState();
+  if(board === 'rare') renderRareLab();
+  const targetBoard = board;
+  try{
+    const exclude = encodeURIComponent((rareState.seen || []).join(','));
+    const res = await fetch(`/api/rare/question?mode=${encodeURIComponent(rareState.mode)}&exclude=${exclude}`);
+    const data = await res.json();
+    if(!res.ok || data.error) throw new Error(data.error || ('HTTP ' + res.status));
+    rareState.current = data;
+    rareState.seen = [...(rareState.seen || []), data.en].slice(-8);
+    saveRareState();
+  }catch(e){
+    toast('抽题失败：' + e.message);
+  }finally{
+    rareLoading = false;
+    if(board === 'rare' && targetBoard === 'rare') renderRareLab();
+  }
+}
+function setRareMode(mode){
+  if(!rareState || rareState.mode === mode) return;
+  rareState.mode = mode;
+  drawRare();
+}
+function markRareAnswer(ok, selected){
+  const st = rareState, c = st.current;
+  if(!c || st.answered) return;
+  st.answered = true;
+  st.selected = selected == null ? null : selected;
+  st.wasCorrect = !!ok;
+  st.total += 1;
+  st.prevStreak = st.streak;
+  if(ok){
+    st.correct += 1;
+    st.streak += 1;
+    st.best = Math.max(st.best, st.streak);
+  }else{
+    st.streak = 0;
+  }
+  saveRareState();
+  renderRareLab();
+}
+function answerRare(i){
+  const c = rareState.current;
+  if(!c || c.mode !== 'check' || rareState.answered) return;
+  markRareAnswer(i === c.answerIndex, i);
+}
+function submitRare(){
+  const c = rareState && rareState.current;
+  if(!c || c.mode !== 'dictation' || rareState.answered) return;
+  const el = $('#rare-input');
+  const val = (el ? el.value : '').trim();
+  if(!val){ toast('先写一个答案'); if(el) el.focus(); return; }
+  rareState.typed = val;
+  const accepted = [c.answer, c.surface].filter(Boolean).map(normalizeWord);
+  markRareAnswer(accepted.includes(normalizeWord(val)), null);
+}
+function revealRare(){
+  const st = rareState;
+  if(!st || !st.current || st.answered) return;
+  st.answered = true;
+  st.selected = null;
+  st.wasCorrect = false;
+  st.revealed = true;
+  st.total += 1;
+  st.prevStreak = st.streak;
+  st.streak = 0;
+  saveRareState();
+  renderRareLab();
+}
+function selfGradeRare(){
+  const st = rareState;
+  if(!st || !st.current || !st.answered || st.wasCorrect || st.selfGraded) return;
+  st.selfGraded = true;
+  st.wasCorrect = true;
+  st.correct += 1;
+  st.streak = Math.max(1, (st.prevStreak || 0) + 1);
+  st.best = Math.max(st.best, st.streak);
+  saveRareState();
+  renderRareLab();
+}
+
+/* ================= 翻译训练 ================= */
+function transSentenceHTML(c){
+  return `<div class="trans-zh">${esc(c.zh || '')}</div>`;
+}
+function transFeedbackHTML(c, st){
+  const f = st.feedback || {};
+  const score = Number(f.score || 0);
+  const scoreText = Number.isInteger(score) ? String(score) : score.toFixed(1);
+  const level = f.level || '';
+  const changes = Array.isArray(f.changes) ? f.changes : [];
+  const errors = Array.isArray(f.errors) ? f.errors : [];
+  return `<div class="trans-feedback">
+    <div class="trans-score"><b>${scoreText}</b><span>/ 5</span>${level ? `<span>· ${esc(level)}</span>` : ''}</div>
+    <div class="trans-block">
+      <div class="trans-label">修改后的译文 / corrected</div>
+      <div class="trans-correct">${esc(f.corrected || '—')}</div>
+    </div>
+    <div class="trans-block">
+      <div class="trans-label">参考译文 / reference</div>
+      <div class="trans-ref">${esc(f.reference || '—')}</div>
+    </div>
+    ${errors.length ? `<div class="trans-block">
+      <div class="trans-label">主要问题</div>
+      <ul class="trans-list">${errors.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    </div>` : ''}
+    ${changes.length ? `<div class="trans-block">
+      <div class="trans-label">修改点</div>
+      <ul class="trans-list">${changes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    </div>` : ''}
+    ${f.comment ? `<div class="trans-block trans-comment">${esc(f.comment)}</div>` : ''}
+  </div>`;
+}
+function transCardHTML(){
+  const c = transState.current, st = transState;
+  if(!c){
+    return `<div class="dict-empty">
+      <div class="dict-big">译</div>
+      <h3>开始一句翻译</h3>
+      <p>程序出一句上海高考风格的中文，你先自己译；提交后老师给你修改版和得分点。</p>
+      <button class="wl-primary" id="trans-start">出题</button>
+    </div>`;
+  }
+  const topic = [c.topic, c.difficulty].filter(Boolean).join(' · ');
+  const points = Array.isArray(c.points) ? c.points : [];
+  if(st.answered){
+    return `<div class="dict-topline">
+      <span class="dict-label">老师批改 · REVIEW</span>
+      <button class="wl-ghost" id="trans-next">下一题</button>
+    </div>
+    <div class="trans-topic">${esc(topic || '上海高考翻译')}</div>
+    ${transSentenceHTML(c)}
+    <div class="trans-block">
+      <div class="trans-label">你的译文</div>
+      <div class="trans-ref">${esc(st.typed || '—')}</div>
+    </div>
+    ${transFeedbackHTML(c, st)}
+    <div class="dict-actions">
+      <button class="wl-btn primary" id="trans-next2">下一题</button>
+      <button class="wl-btn" id="trans-retry">用修改版再练</button>
+    </div>`;
+  }
+  return `<div class="dict-topline">
+    <span class="dict-label">TRANSLATE · 自己译</span>
+    <button class="wl-ghost" id="trans-skip">换一题</button>
+  </div>
+  <div class="trans-topic">${esc(topic || '上海高考翻译')}</div>
+  ${transSentenceHTML(c)}
+  ${points.length ? `<div class="trans-points">${points.map(p=>`<span class="trans-point">${esc(p)}</span>`).join('')}</div>` : ''}
+  <textarea id="trans-input" class="trans-textarea" placeholder="先自己写一版英文译文…（Ctrl+Enter 提交）" ${transGrading ? 'disabled' : ''}>${esc(st.typed || '')}</textarea>
+  <div class="trans-actions">
+    <button class="wl-btn primary" id="trans-submit" ${transGrading ? 'disabled' : ''}>${transGrading ? '老师正在改…' : '提交，让老师改'}</button>
+    <span class="trans-muted">满分 5 分 · 批改只调用已配置的模型 API</span>
+  </div>
+  ${transGrading ? '<div class="trans-loading">正在按得分点批改并生成修改版…</div>' : ''}`;
+}
+function renderTransLab(){
+  const st = transState;
+  const info = transInfo;
+  const avg = st.total ? (st.scoreSum / st.total) : 0;
+  const avgText = st.total ? avg.toFixed(1) : '—';
+  const bestText = st.total ? Number(st.best || 0).toFixed(1) : '—';
+  inner.innerHTML = `<section class="dict trans">
+    <div class="dict-head">
+      <div>
+        <div class="eyebrow">TRANSLATION LAB · 翻译训练</div>
+        <h2>先自己译，再让老师改</h2>
+        <p>程序出中文，你写英文；提交后老师按得分点修改、打分，并给出参考译文。</p>
+      </div>
+      <div class="wl-stats">
+        <div class="wl-stat"><b>${st.total}</b><span>今日完成</span></div>
+        <div class="wl-stat"><b>${avgText}</b><span>平均分</span></div>
+        <div class="wl-stat"><b>${bestText}</b><span>最高分</span></div>
+      </div>
+    </div>
+    <div class="dict-card" id="trans-card">${transCardHTML()}</div>
+    <div class="wl-tip">${info.count ? `题库 ${info.count} 条 · ` : ''}满分 5 分 · 题目本地抽取，模型只负责批改，不自动拉起本地模型</div>
+  </section>`;
+  $('#trans-start') && ($('#trans-start').onclick = drawTrans);
+  $('#trans-skip') && ($('#trans-skip').onclick = drawTrans);
+  $('#trans-submit') && ($('#trans-submit').onclick = submitTrans);
+  $('#trans-next') && ($('#trans-next').onclick = drawTrans);
+  $('#trans-next2') && ($('#trans-next2').onclick = drawTrans);
+  $('#trans-retry') && ($('#trans-retry').onclick = retryTrans);
+  const input = $('#trans-input');
+  if(input){
+    input.addEventListener('input', ()=>{ transState.typed = input.value; saveTransState(); });
+    input.addEventListener('keydown', e=>{
+      if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); submitTrans(); }
+    });
+    if(!transGrading) input.focus();
+  }
+}
+async function loadTransStats(){
+  try{
+    const r = await fetch('/api/translab/stats');
+    const j = await r.json();
+    transInfo = {count: j.count || 0};
+    if(board === 'translab') renderTransLab();
+  }catch(e){}
+}
+async function drawTrans(){
+  if(transLoading || !transState) return;
+  transLoading = true;
+  transState.current = null;
+  transState.answered = false;
+  transState.typed = '';
+  transState.feedback = null;
+  saveTransState();
+  if(board === 'translab') renderTransLab();
+  const targetBoard = board;
+  try{
+    const exclude = encodeURIComponent((transState.seen || []).join(','));
+    const res = await fetch(`/api/translab/question?exclude=${exclude}`);
+    const data = await res.json();
+    if(!res.ok || data.error) throw new Error(data.error || ('HTTP ' + res.status));
+    transState.current = data;
+    transState.seen = [...(transState.seen || []), data.id].filter(Boolean).slice(-10);
+    saveTransState();
+  }catch(e){
+    toast('出题失败：' + e.message);
+  }finally{
+    transLoading = false;
+    if(board === 'translab' && targetBoard === 'translab') renderTransLab();
+  }
+}
+async function submitTrans(){
+  const st = transState;
+  const c = st && st.current;
+  if(!c || st.answered || transGrading) return;
+  const el = $('#trans-input');
+  const val = (el ? el.value : st.typed || '').trim();
+  if(!val){ toast('先写一版译文'); if(el) el.focus(); return; }
+  st.typed = val;
+  transGrading = true;
+  saveTransState();
+  renderTransLab();
+  try{
+    const res = await fetch('/api/translab/grade', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({id:c.id, answer:val})
+    });
+    const data = await res.json();
+    if(!res.ok || data.error) throw new Error(data.error || ('HTTP ' + res.status));
+    st.feedback = data;
+    st.answered = true;
+    st.total += 1;
+    st.scoreSum += Number(data.score || 0);
+    st.best = Math.max(st.best || 0, Number(data.score || 0));
+    saveTransState();
+  }catch(e){
+    toast('批改失败：' + e.message);
+  }finally{
+    transGrading = false;
+    if(board === 'translab') renderTransLab();
+  }
+}
+function retryTrans(){
+  const st = transState;
+  if(!st || !st.feedback || !st.feedback.corrected) return;
+  st.typed = st.feedback.corrected;
+  st.answered = false;
+  st.feedback = null;
+  saveTransState();
+  renderTransLab();
+}
+
+function paintMeta(metaEl, text, sources, msgMode){
+  metaEl.innerHTML = text || '';
+  if(sources && sources.length){
+    if(metaEl.innerHTML) metaEl.appendChild(document.createTextNode(' · '));
+    const btn = document.createElement('button');
+    btn.className = 'src-btn';
+    btn.textContent = `依据 ${sources.length} 段资料`;
+    btn.onclick = ()=>openDrawer(sources);
+    metaEl.appendChild(btn);
+  }
+  if(msgMode === 'teach' || msgMode === 'deep'){
+    if(metaEl.innerHTML) metaEl.appendChild(document.createTextNode(' · '));
+    const d = document.createElement('button');
+    d.className = 'src-btn';
+    d.textContent = '再深一点';
+    d.onclick = ()=>{ if(!streaming) send('把刚才的回答再深挖一层：补充原理、反例、边界和跨知识点拓展，不要重复已经说过的内容。'); };
+    metaEl.appendChild(d);
+  }
+}
+function renderMessage(m){
+  if(m.role === 'user'){
+    addMsg('user', m.text, {record:false});
+    return;
+  }
+  const box = addMsg('ai', '', {record:false});
+  if(m.quiz) renderQuiz(box.content, m.quiz);
+  else if(m.error) box.content.innerHTML = `<p style="color:#c05621">${esc(m.error)}</p>`;
+  else box.content.innerHTML = md(m.raw || '');
+  paintMeta(box.meta, m.meta || '', m.sources || [], m.mode || mode);
+}
+function renderAll(opts={}){
+  const st = boardState[board];
+  const composer = document.querySelector('.composer-wrap');
+  if(BOARDS[board].kind === 'wordlab'){
+    inner.innerHTML = '';
+    renderWordLab();
+    updateChrome();
+    renderBoards();
+    renderModes();
+    syncModeUI();
+    if(composer) composer.style.display = 'none';
+    return;
+  }
+  if(BOARDS[board].kind === 'dictation'){
+    inner.innerHTML = '';
+    renderDictation();
+    updateChrome();
+    renderBoards();
+    renderModes();
+    syncModeUI();
+    if(composer) composer.style.display = 'none';
+    return;
+  }
+  if(BOARDS[board].kind === 'rarelab'){
+    inner.innerHTML = '';
+    renderRareLab();
+    updateChrome();
+    renderBoards();
+    renderModes();
+    syncModeUI();
+    if(composer) composer.style.display = 'none';
+    return;
+  }
+  if(BOARDS[board].kind === 'translab'){
+    inner.innerHTML = '';
+    renderTransLab();
+    updateChrome();
+    renderBoards();
+    renderModes();
+    syncModeUI();
+    if(composer) composer.style.display = 'none';
+    return;
+  }
+  if(composer) composer.style.display = '';
+  inner.innerHTML = '';
+  const hero = heroNode();
+  inner.appendChild(hero);
+  st.messages.forEach(renderMessage);
+  if(st.messages.length) hero.style.display = 'none';
+  updateChrome();
+  renderBoards();
+  renderModes();
+  syncModeUI();
+  const target = opts.bottom ? chatEl.scrollHeight : (opts.scroll != null ? opts.scroll : (st.scroll || 0));
+  requestAnimationFrame(()=>{ chatEl.scrollTop = target; });
+}
+function switchBoard(id){
+  if(!BOARDS[id]) return;
+  if(streaming){ toast('先停止当前回答，再切换分区'); return; }
+  if(id !== board){
+    boardState[board].scroll = chatEl.scrollTop;
+    board = id;
+  }
+  mode = boardState[id].mode;
+  clearArmed = 0;
+  $('#btn-new').textContent = '＋ 新对话';
+  renderAll({scroll: boardState[id].scroll || 0});
+  saveState();
+  $('#sidebar').classList.remove('show');
+  const wi = $('#wl-input');
+  const di = $('#dict-input') || $('#dict-start');
+  const ri = $('#rare-input') || $('#rare-start');
+  const ti = $('#trans-input') || $('#trans-start');
+  if(wi) wi.focus();
+  else if(di) di.focus();
+  else if(ri) ri.focus();
+  else if(ti) ti.focus();
+  else if(BOARDS[board].kind !== 'wordlab' && BOARDS[board].kind !== 'dictation' && BOARDS[board].kind !== 'rarelab' && BOARDS[board].kind !== 'translab') $('#input').focus();
+}
+
+/* ================= 发送 ================= */
+function historyFor(latest){
+  const msgs = boardState[board].messages
+    .filter(m=>(m.role==='user' || (m.role==='ai' && m.raw && !m.quiz && !m.error)))
+    .map(m=>({role:m.role, content:(m.role==='user'?m.text:m.raw).trim()}))
+    .filter(m=>m.content)
+    .slice(-8);
+  if(!msgs.length || msgs[msgs.length-1].role !== 'user') msgs.push({role:'user', content:latest});
+  return msgs;
+}
+function metaText(ev, sources){
+  const bits = [];
+  if(ev && ev.tok_s) bits.push(`${ev.tok_s} tok/s`);
+  if(ev && ev.seconds) bits.push(`${ev.seconds}s`);
+  return bits.join(' · ');
+}
+function finishMeta(meta, raw, ev, sources, ms, item){
+  const text = metaText(ev, sources);
+  const mm = item ? item.mode : mode;
+  paintMeta(meta, text, sources, mm);
+  if(item){
+    item.raw = raw;
+    item.meta = text;
+    item.sources = sources || [];
+    item.mode = mm;
+    saveState();
+  }
+}
+async function send(text, opts={}){
+  if(streaming || !text.trim()) return;
+  const msg = text.trim();
+  if(!opts.keepInput){ $('#input').value = ''; autoGrow(); }
+  addMsg('user', msg);
+  const item = {role:'ai', text:'', raw:'', meta:'', sources:[], quiz:null, error:'', mode, ts:Date.now()};
+  boardState[board].messages.push(item);
+  trimBoard();
+  const bubble = addMsg('ai', '', {record:false});
+  const cursor = document.createElement('span'); cursor.className = 'cursor';
+  bubble.content.appendChild(cursor);
+  streaming = true; setBusy(true);
+  abortCtl = new AbortController();
+  let raw = '', sources = [];
+  const started = Date.now();
+  try{
+    const res = await fetch('/api/chat', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({mode, board, messages: historyFor(msg), temperature: mode==='essay'?0.45:0.6}),
+      signal: abortCtl.signal
+    });
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const reader = res.body.getReader(); const dec = new TextDecoder();
+    let buf = '';
+    while(true){
+      const {done, value} = await reader.read();
+      if(done) break;
+      buf += dec.decode(value, {stream:true});
+      const parts = buf.split('\n\n'); buf = parts.pop();
+      for(const p of parts){
+        const line = p.split('\n').find(x=>x.startsWith('data:'));
+        if(!line) continue;
+        let ev; try{ ev = JSON.parse(line.slice(5)); }catch(e){ continue; }
+        if(ev.type === 'delta'){
+          raw += ev.text; item.raw = raw;
+          bubble.content.innerHTML = md(raw); bubble.content.appendChild(cursor); scrollBottom();
+        }else if(ev.type === 'sources'){
+          sources = ev.sources || []; item.sources = sources;
+        }else if(ev.type === 'error'){
+          raw += `\n\n> ⚠️ ${ev.message}`; item.raw = raw;
+          bubble.content.innerHTML = md(raw);
+        }else if(ev.type === 'done'){
+          finishMeta(bubble.meta, raw, ev, sources, Date.now()-started, item);
+        }
+      }
+    }
+  }catch(e){
+    if(e.name !== 'AbortError'){
+      raw += `\n\n> ⚠️ 请求失败：${e.message}`; item.raw = raw;
+      bubble.content.innerHTML = md(raw);
+    }
+  }finally{
+    cursor.remove(); setBusy(false);
+    if(!raw.trim()) bubble.content.innerHTML = '<p style="color:#8a938e">（没有生成内容）</p>';
+    item.raw = raw; item.sources = sources;
+    saveState();
+    renderBoards();
+    scrollBottom();
+  }
+}
+function setBusy(on){
+  streaming = on;
+  const b = $('#btn-send');
+  b.textContent = on ? '停止' : '发送';
+  b.classList.toggle('stop', on);
+}
+
+/* ================= 出题 ================= */
+async function makeQuiz(prompt){
+  if(streaming) return;
+  addMsg('user', prompt);
+  const item = {role:'ai', text:'', raw:'', meta:'', sources:[], quiz:null, error:'', mode:'quiz', ts:Date.now()};
+  boardState[board].messages.push(item);
+  trimBoard();
+  const box = addMsg('ai', '', {record:false});
+  box.content.innerHTML = '<p style="color:#8a938e">陆老师正在翻资料命题…（CPU 模式下会慢一点）</p>';
+  setBusy(true); abortCtl = new AbortController();
+  try{
+    const res = await fetch('/api/quiz', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({mode:'quiz', board, messages:[{role:'user', content:prompt}]}),
+      signal: abortCtl.signal});
+    const data = await res.json();
+    if(data.error) throw new Error(data.error);
+    item.quiz = data;
+    item.sources = data.sources || [];
+    item.meta = '';
+    renderQuiz(box.content, data);
+    paintMeta(box.meta, item.meta, item.sources, 'quiz');
+    saveState();
+  }catch(e){
+    if(e.name === 'AbortError'){
+      item.error = '已停止。';
+      box.content.innerHTML = '<p style="color:#8a938e">已停止。</p>';
+    }else{
+      item.error = `出题失败：${e.message}`;
+      box.content.innerHTML = `<p style="color:#c05621">出题失败：${esc(e.message)}</p><p style="font-size:12px;color:#7b8580">如果是“连不上模型”，先双击“启动英语私教.bat”。</p>`;
+    }
+    saveState();
+  }finally{ setBusy(false); renderBoards(); }
+}
+function renderQuiz(container, data){
+  container.innerHTML = '';
+  const qs = data.questions || [];
+  if(!qs.length){ container.innerHTML = '<p>没出出来，换个说法再来一次。</p>'; return; }
+  if(data.title){ const t=document.createElement('div'); t.innerHTML = `<h3 style="margin:0 0 4px">${esc(data.title)}</h3>`; container.appendChild(t); }
+  const set = document.createElement('div'); set.className='quizset';
+  const state = {total:qs.length, answered:0, correct:0, done:false};
+  quizState = state;
+  qs.forEach((q, idx)=>{
+    const card = document.createElement('div');
+    card.className='qblock';
+    const opts = (q.options||[]).map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('');
+    const ans = String(q.answer||'').trim();
+    card.innerHTML = `
+      <div class="q-head"><span class="type">${esc(q.type||'题目')}</span><span>第 ${q.no||idx+1} 题</span>
+        <span style="margin-left:auto">${q.points||''} ${q.points?'分':''}</span></div>
+      <div class="q-stem">${esc(q.stem||'')}</div>
+      <div class="opts">${opts}</div>
+      <div class="explain"><b>答案：</b>${esc(ans)}<br><b>解析：</b>${esc(q.explanation||'')}
+        ${q.source?`<br><span style="color:#8a938e">出处：${esc(q.source)}</span>`:''}</div>
+      <div style="margin-top:8px"><button class="ghost reveal" style="font-size:11.5px;padding:4px 10px">看答案</button></div>`;
+    const exp = card.querySelector('.explain');
+    const reveal = () => { exp.classList.add('show'); card.querySelector('.reveal').style.display='none'; };
+    card.querySelector('.reveal').onclick = reveal;
+    card.querySelectorAll('.opt').forEach((btn,i)=>{
+      btn.onclick = ()=>{
+        if(card.dataset.answered) return;
+        card.dataset.answered='1';
+        const letter = String.fromCharCode(65+i);
+        const right = ans.toUpperCase().startsWith(letter);
+        btn.classList.add(right?'right':'wrong');
+        if(!right) card.querySelectorAll('.opt').forEach((b,j)=>{ if(ans.toUpperCase().startsWith(String.fromCharCode(65+j))) b.classList.add('right'); });
+        reveal();
+        state.answered++; if(right) state.correct++;
+        if(state.answered===state.total && !state.done){ state.done=true; finishQuiz(set, state); }
+      };
+    });
+    set.appendChild(card);
+  });
+  container.appendChild(set);
+  const bar = document.createElement('div'); bar.style.marginTop='10px'; bar.innerHTML='<button class="ghost again">再来一组</button>';
+  bar.querySelector('.again').onclick = ()=>makeQuiz('再来一组同等难度的题');
+  container.appendChild(bar);
+}
+function finishQuiz(set, state){
+  const acc = Math.round(state.correct/state.total*100);
+  const div = document.createElement('div');
+  div.className='quiz-result';
+  div.innerHTML = `<span>做完啦：<b>${state.correct}/${state.total}</b> 正确率 ${acc}%</span><span>${acc>=80?'稳，保持':acc>=60?'有漏洞，回看解析':'先补这个考点'}</span>`;
+  set.appendChild(div);
+  fetch('/api/progress',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({kind:'quiz', payload:{total:state.total, correct:state.correct}})});
+}
+
+/* ================= 资料抽屉 ================= */
+function openDrawer(sources){
+  const body = $('#drawer-body');
+  body.innerHTML = (sources||[]).map(s=>`
+    <div class="srcitem">
+      <div class="f">${esc(s.source||'')}</div>
+      <div class="p">第 ${s.page||'-'} 页 ${s.heading?'· '+esc(s.heading):''}</div>
+      <div class="t">${esc(s.text||'（这条只用于定位，点开原文件看全文）')}</div>
+    </div>`).join('') || '<div class="empty">这一轮没有引用资料</div>';
+  $('#drawer').classList.add('open');
+}
+$('#drawer-close').onclick = ()=>$('#drawer').classList.remove('open');
+
+/* ================= 输入 ================= */
+const input = $('#input');
+function autoGrow(){ input.style.height='auto'; input.style.height = Math.min(input.scrollHeight, 170)+'px'; }
+input.addEventListener('input', autoGrow);
+input.addEventListener('keydown', e=>{
+  if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); doSend(); }
+});
+function doSend(){
+  if(streaming){ abortCtl?.abort(); return; }
+  const t = input.value.trim(); if(!t) return;
+  if(mode==='quiz') makeQuiz(t); else send(t);
+}
+$('#btn-send').onclick = doSend;
+$('#menu-btn').onclick = ()=>$('#sidebar').classList.toggle('show');
+function bindChips(){
+  $('#chips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+    const t = c.textContent;
+    if(mode==='quiz') makeQuiz(t); else send(t);
+  });
+}
+
+/* ================= 新对话 ================= */
+$('#btn-new').onclick = ()=>{
+  if(streaming){ toast('先停止当前回答'); return; }
+  const btn = $('#btn-new');
+  if(Date.now() - clearArmed < 3000){
+    clearArmed = 0;
+    boardState[board].messages = [];
+    boardState[board].scroll = 0;
+    saveState();
+    renderAll({scroll:0});
+    btn.textContent = '＋ 新对话';
+    toast(`已新建「${BOARDS[board].name}」对话`);
+    input.focus();
+  }else{
+    clearArmed = Date.now();
+    btn.textContent = '再点一次清空';
+    setTimeout(()=>{
+      if(Date.now() - clearArmed >= 2900){ btn.textContent = '＋ 新对话'; clearArmed = 0; }
+    }, 3000);
+  }
+};
+
+/* ================= 图片上传 ================= */
+$('#btn-img').onclick = ()=>$('#file').click();
+$('#file').onchange = async e=>{
+  const f = e.target.files[0]; if(!f) return;
+  e.target.value='';
+  addMsg('user', `📷 上传了一张图片（${mode==='essay'?'作文批改':'识题'}）：${f.name}`);
+  const item = {role:'ai', text:'', raw:'', meta:'', sources:[], quiz:null, error:'', mode, ts:Date.now()};
+  boardState[board].messages.push(item);
+  const box = addMsg('ai', '', {record:false});
+  box.content.innerHTML = '<p style="color:#8a938e">正在看图…（首次加载视觉模块会慢几秒）</p>';
+  const fd = new FormData(); fd.append('file', f); fd.append('mode', mode); fd.append('prompt', ''); fd.append('board', board);
+  setBusy(true); abortCtl = new AbortController();
+  let raw='', sources=[];
+  try{
+    const res = await fetch('/api/vision', {method:'POST', body:fd, signal:abortCtl.signal});
+    if(!res.ok){ const j = await res.json().catch(()=>({})); throw new Error(j.error||('HTTP '+res.status)); }
+    const reader = res.body.getReader(); const dec = new TextDecoder(); let buf='';
+    while(true){
+      const {done,value} = await reader.read(); if(done) break;
+      buf += dec.decode(value,{stream:true});
+      const parts = buf.split('\n\n'); buf = parts.pop();
+      for(const p of parts){
+        const line = p.split('\n').find(x=>x.startsWith('data:')); if(!line) continue;
+        let ev; try{ev=JSON.parse(line.slice(5))}catch(e){continue}
+        if(ev.type==='delta'){ raw+=ev.text; item.raw=raw; box.content.innerHTML = md(raw); scrollBottom(); }
+        else if(ev.type==='error'){ raw += `\n\n> ⚠️ ${ev.message}`; item.raw=raw; box.content.innerHTML = md(raw); }
+        else if(ev.type==='sources'){ sources = ev.sources||[]; item.sources=sources; lastSources=sources; }
+      }
+    }
+    paintMeta(box.meta, '', sources, mode);
+    item.meta = '';
+  }catch(e){
+    item.error = `图片处理失败：${e.message}`;
+    box.content.innerHTML = `<p style="color:#c05621">${esc(item.error)}</p>`;
+  }finally{
+    setBusy(false); saveState(); renderBoards();
+  }
+};
+
+/* ================= 健康检查 ================= */
+async function health(){
+  try{
+    const r = await fetch('/api/health'); const j = await r.json();
+    const dot = $('#dot'), txt = $('#status-text');
+    if(j.llm){ dot.className='dot on'; txt.textContent = `陆老师在线 · ${j.model||'Qwen3.5-4B'}${j.ctx?' · '+Math.round(j.ctx/1024)+'k':''}`; }
+    else { dot.className='dot off'; txt.textContent = '模型未启动 · 双击启动脚本'; }
+    const ib=$('#btn-img');
+    if(ib){ ib.disabled = !j.vision; ib.style.opacity = j.vision?1:.45;
+            ib.title = j.vision?'拍照 / 上传作文照片':'当前是纯文本模式（没加载视觉模块），看不了图片'; }
+  }catch(e){ $('#dot').className='dot off'; $('#status-text').textContent='服务未连接'; }
+}
+async function loadKB(){
+  try{
+    const r = await fetch('/api/library'); const j = await r.json();
+    $('#kb-count').textContent = (j.meta?.chunks||0).toLocaleString()+' 块';
+    const groups = Object.entries(j.groups||{}).sort((a,b)=>b[1]-a[1]);
+    $('#cats').innerHTML = groups.map(([k,v])=>`<span class="cat">${esc(k)} <b>${v}</b></span>`).join('');
+  }catch(e){}
+}
+
+/* ================= 报告 ================= */
+$('#btn-report').onclick = async ()=>{
+  $('#mask').classList.add('show');
+  try{
+    const r = await fetch('/api/progress'); const j = await r.json();
+    $('#st-streak').textContent = j.streak||0;
+    $('#st-quiz').textContent = (j.today?.quiz||0);
+    const acc = j.today?.quiz ? Math.round(j.today.correct/j.today.quiz*100)+'%' : '—';
+    $('#st-acc').textContent = acc;
+    const days = j.days||[];
+    const max = Math.max(1, ...days.map(d=>d[1].quiz+d[1].essay*2+d[1].minutes/5));
+    $('#bars').innerHTML = days.length ? days.map(([d,v])=>{
+      const h = Math.round((v.quiz+v.essay*2+v.minutes/5)/max*100);
+      return `<div class="bar ${h>0?'on':''}" style="height:${Math.max(3,h)}%" data-t="${d}：${v.quiz}题 / ${v.essay}篇"></div>`;
+    }).join('') : '<div class="empty">还没有数据，做一组题试试</div>';
+    $('#wrong-list').innerHTML = (j.wrong||[]).length
+      ? j.wrong.slice(-8).reverse().map(w=>`<div>${esc(w.q||'')} <span style="color:#9aa39e">· ${w.date}</span></div>`).join('')
+      : '<div class="empty">暂无错题记录</div>';
+  }catch(e){}
+};
+$('#modal-close').onclick = ()=>$('#mask').classList.remove('show');
+$('#mask').onclick = e=>{ if(e.target.id==='mask') $('#mask').classList.remove('show'); };
+
+/* ================= 倒计时 ================= */
+function countdown(){
+  const exam = new Date('2027-01-02T08:00:00+08:00');
+  const now = new Date();
+  let d = Math.ceil((exam - now)/86400000);
+  $('#days').textContent = Math.max(0,d);
+  $('#exam-date').textContent = '2027年1月2日 · 距秋考还有 ' + Math.max(0,Math.ceil((new Date('2027-06-07T08:00:00+08:00')-now)/86400000)) + ' 天';
+}
+
+/* ================= 初始化 ================= */
+loadState();
+loadWordState();
+loadDictState();
+loadRareState();
+loadTransState();
+mode = boardState[board].mode;
+renderAll({scroll: boardState[board].scroll || 0});
+countdown();
+health(); loadKB(); loadWordStats(); loadRareStats(); loadTransStats();
+setInterval(health, 30000);
+setTimeout(()=>input.focus(), 300);
+chatEl.addEventListener('scroll', ()=>{ if(!streaming) boardState[board].scroll = chatEl.scrollTop; }, {passive:true});
+window.addEventListener('beforeunload', ()=>{ boardState[board].scroll = chatEl.scrollTop; saveState(); });
+window.addEventListener('resize', ()=>{
+  $('#menu-btn').style.display = innerWidth <= 980 ? 'block' : 'none';
+});
+window.dispatchEvent(new Event('resize'));
+</script>
+</body>
+</html>

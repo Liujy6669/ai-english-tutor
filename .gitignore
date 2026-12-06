@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+unsloth_compiled_cache/
+
+# 打包与构建产物
+build/
+dist/
+*.spec.bak
+
+# 运行时数据与日志（只在本机）
+logs/
+data/
+
+# 分发压缩包与模型权重
+*.zip
+finetune/lora_out/
+finetune/lora_deep.gguf
