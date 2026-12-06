@@ -1,5 +1,13 @@
 # 刘老师 · AI 英语私教（本地软件）
 
+**下载软件版（Windows 免安装，解压即用）**：[Releases · v3.0.0](https://github.com/Liujy6669/ai-english-tutor/releases/latest)
+
+![主窗口](docs/screenshot-main.png)
+
+| 抽词 | 系统语法课 |
+|---|---|
+| ![抽词](docs/screenshot-words.png) | ![语法课](docs/screenshot-grammar.png) |
+
 一个面向上海高三英语的 Windows 桌面软件：教材是你 `D:\AI工程文件\学习\英语知识梳理` 里的 73 份资料（含 12 个 EduVault 资源包），模型通过 OpenAI-compatible API 接入。**界面是原生 Qt 窗口，不再加载 HTML 页面**。软件本身不会自动拉起本地模型：本地 `llama-server` 已经开着就直接复用，也可以在设置面板或 `config.json` 里换成远程 API。资料检索在本机完成；断网时只要本地模型已启动，仍可照常使用。
 
 ---
